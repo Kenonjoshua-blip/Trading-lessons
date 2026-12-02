@@ -1,0 +1,28 @@
+{
+  "lesson": 1,
+  "kicker": "Trading course · Lesson 1",
+  "title": "What is a\ncandlestick?",
+  "closes": [60, 62, 59, 61, 58, 57, 60, 72, 70, 73, 64, 66, 69, 71],
+  "first_open": 61,
+  "seed": 3,
+  "candle_overrides": {"7": {"o": 59.5, "h": 76, "l": 55.5}, "10": {"o": 73.5, "h": 76.5, "l": 60.5}},
+  "beats": [
+    {"say": "Every trading chart is made of candles.", "candles_to": 13},
+    {"say": "Each candle shows four prices.", "focus": [7],
+     "show": [{"type": "circle", "at": 7, "r": 130, "color": "gold", "until_beat": 2}]},
+    {"say": "The body shows where price opened, and where it closed.", "focus": [7],
+     "show": [{"type": "tag", "at": 7, "part": "open", "text": "OPEN", "dx": -200, "side": -1, "color": "white", "layer": "front", "until_beat": 4},
+              {"type": "tag", "at": 7, "part": "close", "text": "CLOSE", "dx": 200, "color": "white", "layer": "front", "until_beat": 4}]},
+    {"say": "The wicks show the highest and lowest price.", "focus": [7],
+     "show": [{"type": "tag", "at": 7, "part": "high", "text": "HIGH", "dx": 200, "dy": -70, "color": "gold", "layer": "front", "until_beat": 4},
+              {"type": "tag", "at": 7, "part": "low", "text": "LOW", "dx": -200, "dy": 70, "side": -1, "color": "gold", "layer": "front", "until_beat": 4}]},
+    {"say": "Green means buyers won. Price closed higher.", "focus": [7],
+     "buyers": {"at": 7, "anchor": "low", "mode": "push", "travel": 1.4}},
+    {"say": "Red means sellers won. Price closed lower.", "focus": [10],
+     "buyers": {"at": 7, "hide": true},
+     "sellers": {"at": 10, "anchor": "high", "mode": "pushdown", "enter_x": 1180, "travel": 1.2}},
+    {"say": "Learn this, and you can read any chart. Follow for lesson two.", "focus": [],
+     "sellers": {"at": 10, "hide": true},
+     "buyers": {"at": 12, "anchor": "low", "mode": "cheer", "travel": 1.2}, "hold": 0.8}
+  ]
+}
