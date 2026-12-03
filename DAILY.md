@@ -11,7 +11,11 @@
      `buyers` / `sellers` ({at, anchor: low|high|ma, mode: push|pushdown|cheer, hide, enter_x, travel}).
    - Overlay types: level (price, label, color, dashed, from, to), zone (top, bottom, from, to, label),
      ma (label, label_x, label_y), trendline (p0:[i,price], p1:[i,price], label), circle (at, price, r),
-     tag (at, part: open|high|low|close or price, text, dx, dy, side), arrow (at, price, label, from_above), text.
+     tag (at, part: open|high|low|close or price, text, dx, dy, side), arrow (at, price, label, from_above), text,
+     magnify (at, path:[prices the candle travels through], dur, labels:[{part,text,color,after}]): giant zoom-in candle that builds live,
+     burst (at, part or price, color): impact flash, bigtext (text, color, size, x, y): pop-up headline word.
+   - Use plenty of graphics: at least one magnify, burst or bigtext per lesson, plus tags, levels and stickmen.
+   - Check the day: 0. step below also skips if a lesson is already scheduled for today OR a later day.
      `until_beat` removes an overlay when that beat starts; `layer: "front"` draws over candles.
    - Colors: green, red, blue, gold, white, purple. Last beat ends with "Follow for lesson NN+1."
    - Keep the total spoken text under ~55 words so the video stays around 22 seconds.

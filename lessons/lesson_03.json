@@ -1,0 +1,32 @@
+{
+  "lesson": 3,
+  "kicker": "Trading course · Lesson 3",
+  "title": "Wicks: where price\ngot rejected",
+  "closes": [70, 72, 74, 73, 70, 67, 65, 63, 63.5, 66, 68, 70, 72, 74, 75],
+  "first_open": 69,
+  "seed": 8,
+  "candle_overrides": {"3": {"o": 74.6, "h": 82, "c": 73, "l": 72.3},
+                       "8": {"o": 62.6, "h": 64.4, "l": 52, "c": 63.8}},
+  "beats": [
+    {"say": "Wicks show where price tried to go, but got pushed back.", "candles_to": 7},
+    {"say": "Watch this candle. Sellers dragged price way down.", "candles_to": 8,
+     "show": [{"type": "magnify", "at": 8, "path": [62.6, 57, 52, 55, 63.8], "dur": 4.0, "layer": "front", "until_beat": 3,
+               "labels": [{"part": "low", "text": "LOW", "color": "red", "after": 0.5}]}]},
+    {"say": "But buyers slammed it right back up.",
+     "show": [{"type": "bigtext", "text": "BUYERS FIGHT BACK", "color": "green", "size": 58, "y": 1505, "delay": 0.6, "layer": "front", "until_beat": 3}]},
+    {"say": "That long wick means sellers got rejected.", "focus": [8],
+     "show": [{"type": "burst", "at": 8, "part": "low", "color": "gold", "layer": "front"},
+              {"type": "bigtext", "text": "REJECTED!", "color": "gold", "size": 120, "y": 470, "layer": "front", "until_beat": 4},
+              {"type": "tag", "at": 8, "part": "low", "text": "LONG WICK", "dx": 200, "dy": 20, "color": "gold", "layer": "front", "until_beat": 4}],
+     "buyers": {"at": 8, "anchor": "low", "mode": "push", "travel": 1.2}},
+    {"say": "A long top wick means buyers got rejected.", "focus": [3],
+     "buyers": {"at": 8, "hide": true},
+     "sellers": {"at": 3, "anchor": "high", "mode": "pushdown", "enter_x": -100, "travel": 1.3},
+     "show": [{"type": "burst", "at": 3, "part": "high", "color": "red", "layer": "front", "delay": 0.4},
+              {"type": "tag", "at": 3, "part": "high", "text": "REJECTED", "dx": 220, "dy": 20, "color": "red", "layer": "front", "until_beat": 5}]},
+    {"say": "Big wicks at key levels often signal a turn. Follow for lesson four.", "candles_to": 14, "focus": [],
+     "sellers": {"at": 3, "hide": true},
+     "buyers": {"at": 12, "anchor": "low", "mode": "cheer", "travel": 1.3},
+     "show": [{"type": "level", "price": 52, "from": 6, "to": 14, "dashed": true, "color": "gold", "label": "KEY LEVEL", "label_x": 780, "label_dy": 60}], "hold": 0.8}
+  ]
+}

@@ -158,6 +158,68 @@ def candle_sched(L, spec):
     return sched
 
 
+_FONTS = {}
+def font(size):
+    size = max(8, size)
+    if size not in _FONTS: _FONTS[size] = ImageFont.truetype(FONT, size)
+    return _FONTS[size]
+
+
+def draw_magnify(dr, L, o, t, t_on, a):
+    """Giant zoom-in candle that builds itself along a price path, with a live price line beside it."""
+    i = o["at"]; op, hi, lo, cl = L.cand[i]
+    path = o.get("path") or [op, lo, hi, cl]
+    dur = o.get("dur", 3.0)
+    u = max(0.0, min(1.0, (t - t_on - 0.3) / dur))
+    px0, py0, px1, py1 = 70, 470, 1010, 1470
+    grow = ease((t - t_on) / 0.35)
+    cxm, cym = (px0 + px1) / 2, (py0 + py1) / 2
+    bx0, by0 = lerp(cxm, px0, grow), lerp(cym, py0, grow)
+    bx1, by1 = lerp(cxm, px1, grow), lerp(cym, py1, grow)
+    dr.rounded_rectangle([bx0, by0, bx1, by1], radius=28, fill=(9, 10, 16), outline=scale(GOLD, a * 0.8), width=4)
+    if grow < 0.95: return
+    dr.text((px0 + 30, py0 + 22), "ZOOM IN", font=font(34), fill=scale(GOLD, a))
+    pad = (max(path) - min(path)) * 0.15 + 0.5
+    pmin, pmax = min(path) - pad, max(path) + pad
+    top, bot = py0 + 110, py1 - 60
+    def yy(p): return bot - (p - pmin) / (pmax - pmin) * (bot - top)
+    # walk the path
+    segs = len(path) - 1
+    pos = u * segs; k = min(segs - 1, int(pos)); f = pos - k
+    cur = lerp(path[k], path[k + 1], ease(f))
+    visited = path[:k + 1] + [cur]
+    rh, rl = max(visited), min(visited)
+    # price line on the left: time vs price
+    lx0, lx1 = px0 + 60, cxm - 40
+    pts = []
+    steps = 60
+    for n in range(steps + 1):
+        uu = u * n / steps
+        pp = uu * segs; kk = min(segs - 1, int(pp)); ff = pp - kk
+        pts.append((lerp(lx0, lx1, n / steps * u), yy(lerp(path[kk], path[kk + 1], ease(ff)))))
+    if len(pts) > 1: dr.line(pts, fill=scale(WHITE, a * 0.7), width=4)
+    # open line
+    dr.line([(lx0, yy(op)), (px1 - 60, yy(op))], fill=scale((120, 120, 140), a), width=2)
+    dr.text((lx0, yy(op) - 44), "OPEN", font=font(30), fill=scale((160, 160, 175), a))
+    # the candle
+    ccx = cxm + 190; bw = 70
+    col = COL["green"] if cur >= op else COL["red"]
+    dr.line([(ccx, yy(rh)), (ccx, yy(rl))], fill=scale(col, a), width=12)
+    t0, b0 = yy(max(op, cur)), yy(min(op, cur))
+    if b0 - t0 < 6: b0 = t0 + 6
+    dr.rectangle([ccx - bw, t0, ccx + bw, b0], fill=scale(col, a))
+    # moving price dot + link
+    dx_, dy_ = pts[-1]
+    dr.line([(dx_, dy_), (ccx - bw - 10, yy(cur))], fill=scale(GOLD, a * 0.5), width=2)
+    for rr, al in ((26, 0.35), (14, 1.0)):
+        dr.ellipse([dx_ - rr, dy_ - rr, dx_ + rr, dy_ + rr], fill=scale(GOLD, a * al))
+    # labels once finished
+    for lab in o.get("labels", []):
+        if u >= lab.get("after", 1.0):
+            pr = {"high": rh, "low": rl, "open": op, "close": cur}[lab["part"]]
+            tag(dr, ccx + bw + 150, yy(pr), lab["text"], COL.get(lab.get("color", "gold"), GOLD), a)
+
+
 def draw_overlay(dr, L, o, t, t_on, t_off):
     a = min(ease((t - t_on) / 0.45), 1.0 if t_off is None else ease((t_off - t) / 0.35))
     if a <= 0: return
@@ -210,6 +272,33 @@ def draw_overlay(dr, L, o, t, t_on, t_off):
         dr.line([(tx - 30, ty - sy * 40), (ex + 22, ey + sy * 30)], fill=scale(color, a), width=6)
         dr.polygon([(ex + 10, ey + sy * 12), (ex + 14, ey + sy * 54), (ex + 44, ey + sy * 36)], fill=scale(color, a))
         if o.get("label"): tag(dr, tx, ty + sy * 10, o["label"], color, a)
+    elif kind == "magnify":
+        draw_magnify(dr, L, o, t, t_on, a)
+    elif kind == "burst":
+        i = o["at"]; parts = dict(zip(["open", "high", "low", "close"], L.cand[i]))
+        p = parts[o["part"]] if "part" in o else o.get("price", L.cand[i][3])
+        cx, cy = L.px(i), L.py(p)
+        for rep in range(o.get("repeat", 2)):
+            u = (t - t_on - rep * 0.5) / 0.6
+            if not 0 <= u <= 1: continue
+            r0, r1 = 20 + 90 * ease(u), 50 + 150 * ease(u)
+            c = scale(color, (1 - u) * a)
+            for k in range(14):
+                ang = k * math.tau / 14 + 0.2
+                dr.line([(cx + r0 * math.cos(ang), cy + r0 * math.sin(ang)),
+                         (cx + r1 * math.cos(ang), cy + r1 * math.sin(ang))], fill=c, width=6)
+            rr = 30 + 120 * ease(u)
+            dr.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=c, width=4)
+    elif kind == "bigtext":
+        u = (t - t_on) / 0.35
+        pop = 1.0 if u >= 1 else 0.4 + 0.75 * ease(u) + 0.0
+        if u < 1: pop = 0.4 + 0.8 * math.sin(min(1, u) * math.pi / 2) * (1.0 if u < 0.8 else 1)
+        size = int(o.get("size", 110) * pop)
+        f = font(size); txt = o["text"]
+        tw = f.getlength(txt)
+        x, y = o.get("x", W / 2) - tw / 2, o.get("y", 470) - size / 2
+        dr.text((x + 6, y + 6), txt, font=f, fill=(0, 0, 0))
+        dr.text((x, y), txt, font=f, fill=scale(color, a))
     elif kind == "text":
         tag(dr, o.get("x", W / 2), o.get("y", 470), o["text"], color, a)
 
@@ -259,6 +348,18 @@ def render_frame(L, spec, sched, groups, t, BG, DUST):
     ta = ease(t / 0.6)
     dr.text((70, 120), spec.get("kicker", "").upper(), font=F_KICK, fill=scale(GOLD, ta))
     dr.multiline_text((70, 180), spec["title"], font=F_TITLE, fill=scale(WHITE, ta), spacing=8)
+
+
+    # grid and price axis
+    ga = ease(t / 0.8)
+    rng = L.hi - L.lo
+    step = [s_ for s_ in (1, 2, 5, 10, 20, 25, 50, 100) if rng / s_ <= 7][0]
+    pv = math.ceil(L.lo / step) * step
+    while pv <= L.hi:
+        y = L.py(pv)
+        dr.line([(60, y), (1000, y)], fill=scale((28, 32, 44), ga), width=2)
+        dr.text((1008, y - 14), f"{pv:g}", font=font(24), fill=scale((85, 90, 110), ga))
+        pv += step
 
     beats = spec["beats"]
     # focus dimming
@@ -328,6 +429,7 @@ def render_frame(L, spec, sched, groups, t, BG, DUST):
     dr.text((70, 1862), spec.get("footer", "Not financial advice. Education only."),
             font=ImageFont.truetype(FONT, 26), fill=(90, 90, 90))
 
+    dr.rectangle([0, H - 8, W * min(1, t / spec['_dur']), H], fill=GOLD)
     small = sharp.resize((W // 3, H // 3), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
     glow = np.asarray(small.resize((W, H), Image.BILINEAR), dtype=np.float32)
     out = BG.copy()
