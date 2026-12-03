@@ -1,0 +1,26 @@
+{
+  "lesson": 2,
+  "kicker": "Trading course · Lesson 2",
+  "title": "Green vs red:\nwho is winning?",
+  "closes": [50, 53, 55, 58, 60, 62, 65, 62, 59, 57, 55, 52, 50, 53, 56, 59],
+  "first_open": 48,
+  "seed": 5,
+  "beats": [
+    {"say": "Every candle is a fight between buyers and sellers.", "candles_to": 3,
+     "buyers": {"at": 2, "anchor": "low", "mode": "push", "travel": 1.4}},
+    {"say": "When buyers win, the candle closes green.", "candles_to": 6, "focus": [5, 6],
+     "buyers": {"at": 5, "anchor": "low", "mode": "push", "travel": 1.2},
+     "show": [{"type": "tag", "at": 6, "part": "close", "text": "CLOSED HIGHER", "dx": 200, "dy": -60, "color": "green", "layer": "front", "until_beat": 2}]},
+    {"say": "When sellers win, it closes red.", "candles_to": 12, "focus": [10, 11],
+     "buyers": {"at": 5, "hide": true},
+     "sellers": {"at": 10, "anchor": "high", "mode": "pushdown", "enter_x": 1180, "travel": 1.2},
+     "show": [{"type": "tag", "at": 11, "part": "close", "text": "CLOSED LOWER", "dx": 180, "dy": 70, "color": "red", "layer": "front", "until_beat": 3}]},
+    {"say": "Green after green means buyers are in control.", "focus": [0, 1, 2, 3, 4, 5, 6],
+     "sellers": {"at": 10, "hide": true},
+     "show": [{"type": "text", "text": "BUYERS IN CONTROL", "color": "green", "y": 470, "until_beat": 4}]},
+    {"say": "Red after red means sellers are in control.", "focus": [7, 8, 9, 10, 11, 12],
+     "show": [{"type": "text", "text": "SELLERS IN CONTROL", "color": "red", "y": 470, "until_beat": 5}]},
+    {"say": "Always ask who is winning right now. Follow for lesson three.", "candles_to": 15, "focus": [],
+     "buyers": {"at": 14, "anchor": "low", "mode": "cheer", "travel": 1.3}, "hold": 0.8}
+  ]
+}

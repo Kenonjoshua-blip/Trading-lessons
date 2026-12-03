@@ -1,5 +1,6 @@
 # Daily routine (one lesson per day, posted 7:00 PM Kampala time)
 
+0. First call getScheduledPosts in Metricool (blogId 8266014) for today. If a trading lesson is already scheduled or published today, stop and do nothing.
 1. Find the next unticked lesson in `curriculum.md`.
 2. Copy `lessons/lesson_01.json` as a model and write `lessons/lesson_NN.json` for the new topic:
    - `kicker`: "Trading course · Lesson NN", `title`: short, 2 lines with `\n`.

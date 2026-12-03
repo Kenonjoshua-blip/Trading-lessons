@@ -4,7 +4,7 @@ One 20 to 25 second video a day, in order. Mark a lesson [x] once it is posted.
 
 ## Part 1: Reading the chart
 - [x] 1. What a candlestick is: open, high, low, close
-- [ ] 2. Green vs red candles: buyers vs sellers
+- [x] 2. Green vs red candles: buyers vs sellers
 - [ ] 3. Wicks: where price got rejected
 - [ ] 4. Uptrend: higher highs and higher lows
 - [ ] 5. Downtrend: lower highs and lower lows
