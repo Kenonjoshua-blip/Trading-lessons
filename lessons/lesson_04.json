@@ -1,0 +1,267 @@
+{
+ "kicker": "Trading course · Lesson 4",
+ "title": "The uptrend:\nhigher highs, higher lows",
+ "closes": [
+  50.0,
+  52.2,
+  54.35,
+  56.64,
+  60.3,
+  62.0,
+  60.11,
+  58.27,
+  56.0,
+  58.49,
+  60.6,
+  63.59,
+  65.73,
+  68.0,
+  66.39,
+  64.23,
+  62.0,
+  65.22,
+  67.09,
+  69.17,
+  71.76,
+  75.0,
+  73.31,
+  70.53,
+  69.0,
+  71.44,
+  73.59,
+  74.92,
+  78.24,
+  80.0
+ ],
+ "first_open": 49,
+ "seed": 4,
+ "candle_overrides": {
+  "5": {
+   "h": 63.3,
+   "o": 60.0
+  },
+  "8": {
+   "l": 54.7,
+   "o": 58.57
+  },
+  "13": {
+   "h": 69.3,
+   "o": 65.43
+  },
+  "16": {
+   "l": 60.7,
+   "o": 64.53
+  },
+  "21": {
+   "h": 76.3,
+   "o": 71.46
+  },
+  "24": {
+   "l": 67.7,
+   "o": 70.83
+  }
+ },
+ "beats": [
+  {
+   "say": "An uptrend is the easiest market to understand.",
+   "candles_to": 5
+  },
+  {
+   "say": "Price climbs, then pauses, then climbs again.",
+   "candles_to": 8
+  },
+  {
+   "say": "Each new top goes higher than the one before it.",
+   "candles_to": 13,
+   "show": [
+    {
+     "type": "tag",
+     "at": 5,
+     "part": "high",
+     "text": "HIGH",
+     "dx": -170,
+     "dy": -40,
+     "side": -1,
+     "color": "green",
+     "layer": "front",
+     "until_beat": 8
+    },
+    {
+     "type": "tag",
+     "at": 13,
+     "part": "high",
+     "text": "HIGHER HIGH",
+     "dx": -230,
+     "dy": -60,
+     "side": -1,
+     "color": "green",
+     "layer": "front",
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "We call these higher highs.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "HIGHER HIGHS",
+     "color": "green",
+     "size": 100,
+     "layer": "front",
+     "until_beat": 4
+    },
+    {
+     "type": "burst",
+     "at": 13,
+     "part": "high",
+     "color": "green",
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "say": "And each dip stops above the previous dip.",
+   "candles_to": 16,
+   "show": [
+    {
+     "type": "tag",
+     "at": 8,
+     "part": "low",
+     "text": "LOW",
+     "dx": 170,
+     "dy": 60,
+     "color": "gold",
+     "layer": "front",
+     "until_beat": 8
+    },
+    {
+     "type": "tag",
+     "at": 16,
+     "part": "low",
+     "text": "HIGHER LOW",
+     "dx": 210,
+     "dy": 70,
+     "color": "gold",
+     "layer": "front",
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "These are higher lows.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "HIGHER LOWS",
+     "color": "gold",
+     "size": 100,
+     "layer": "front",
+     "until_beat": 6
+    },
+    {
+     "type": "burst",
+     "at": 16,
+     "part": "low",
+     "color": "gold",
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "say": "Buyers are stepping in earlier and earlier, because they want in.",
+   "candles_to": 21,
+   "buyers": {
+    "at": 16,
+    "anchor": "low",
+    "mode": "push",
+    "travel": 2.0
+   }
+  },
+  {
+   "say": "Connect the higher lows, and you get a rising trendline.",
+   "show": [
+    {
+     "type": "trendline",
+     "p0": [
+      8,
+      54.7
+     ],
+     "p1": [
+      28,
+      69.7
+     ],
+     "color": "blue",
+     "label": "TRENDLINE",
+     "label_dy": 75,
+     "label_at": 11
+    }
+   ]
+  },
+  {
+   "say": "As long as price keeps making higher highs and higher lows, the trend is up.",
+   "candles_to": 26,
+   "buyers": {
+    "at": 24,
+    "anchor": "low",
+    "mode": "push",
+    "travel": 1.6
+   },
+   "show": [
+    {
+     "type": "tag",
+     "at": 21,
+     "part": "high",
+     "text": "HH",
+     "dx": -150,
+     "dy": -50,
+     "side": -1,
+     "color": "green",
+     "layer": "front",
+     "until_beat": 10
+    },
+    {
+     "type": "tag",
+     "at": 24,
+     "part": "low",
+     "text": "HL",
+     "dx": -170,
+     "dy": 80,
+     "side": -1,
+     "color": "gold",
+     "layer": "front",
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "If price breaks below the last higher low, be careful. The trend may be ending.",
+   "show": [
+    {
+     "type": "level",
+     "price": 67.7,
+     "from": 20,
+     "to": 29,
+     "dashed": true,
+     "color": "red",
+     "label": "LAST HIGHER LOW",
+     "label_x": 860,
+     "label_dy": 70,
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "Trade with the trend, not against it. Follow for lesson five.",
+   "candles_to": 29,
+   "buyers": {
+    "at": 28,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 1.4
+   },
+   "hold": 0.9
+  }
+ ],
+ "lesson": 4
+}

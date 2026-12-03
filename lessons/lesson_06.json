@@ -1,0 +1,250 @@
+{
+ "kicker": "Trading course · Lesson 6",
+ "title": "Ranging markets:\nwhen price goes sideways",
+ "closes": [
+  65.0,
+  66.66,
+  68.4,
+  70.0,
+  68.04,
+  64.69,
+  62.19,
+  60.0,
+  62.84,
+  64.98,
+  67.25,
+  70.0,
+  67.33,
+  64.7,
+  61.92,
+  60.0,
+  62.62,
+  65.46,
+  67.52,
+  69.6,
+  67.52,
+  64.74,
+  62.59,
+  60.4,
+  62.8,
+  67.31,
+  70.0,
+  72.0,
+  74.14,
+  77.0
+ ],
+ "first_open": 64,
+ "seed": 6,
+ "candle_overrides": {
+  "3": {
+   "h": 71.2
+  },
+  "11": {
+   "h": 71.2
+  },
+  "19": {
+   "h": 71.2
+  },
+  "26": {
+   "h": 71.2
+  },
+  "7": {
+   "l": 58.8
+  },
+  "15": {
+   "l": 58.8
+  },
+  "23": {
+   "l": 58.8
+  }
+ },
+ "beats": [
+  {
+   "say": "Markets don't always trend. A lot of the time they go sideways.",
+   "candles_to": 7
+  },
+  {
+   "say": "Price hits a ceiling and drops.",
+   "candles_to": 9,
+   "sellers": {
+    "at": 3,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": -100,
+    "travel": 1.2
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 3,
+     "part": "high",
+     "color": "red",
+     "layer": "front",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Then it hits a floor and bounces.",
+   "candles_to": 12,
+   "sellers": {
+    "at": 3,
+    "hide": true
+   },
+   "buyers": {
+    "at": 7,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.2
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 7,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "This back and forth is called a range.",
+   "show": [
+    {
+     "type": "zone",
+     "top": 71.2,
+     "bottom": 58.8,
+     "from": 0,
+     "to": 26,
+     "color": "purple",
+     "until_beat": 9
+    },
+    {
+     "type": "bigtext",
+     "text": "RANGE",
+     "color": "purple",
+     "size": 120,
+     "layer": "front",
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "The top is resistance, where sellers wait.",
+   "candles_to": 19,
+   "buyers": {
+    "at": 7,
+    "hide": true
+   },
+   "sellers": {
+    "at": 19,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.4
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 71.2,
+     "from": 0,
+     "to": 26,
+     "color": "red",
+     "label": "CEILING",
+     "label_x": 260,
+     "label_dy": -60,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "The bottom is support, where buyers wait.",
+   "candles_to": 23,
+   "sellers": {
+    "at": 19,
+    "hide": true
+   },
+   "buyers": {
+    "at": 23,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": 1180,
+    "travel": 1.4
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 58.8,
+     "from": 0,
+     "to": 26,
+     "color": "green",
+     "label": "FLOOR",
+     "label_x": 260,
+     "label_dy": 60,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "In the middle of a range, price is choppy and hard to trade.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "NO MAN'S LAND",
+     "color": "white",
+     "size": 86,
+     "layer": "front",
+     "until_beat": 7
+    }
+   ]
+  },
+  {
+   "say": "Many traders only buy near the floor, or sell near the ceiling.",
+   "candles_to": 26
+  },
+  {
+   "say": "But ranges don't last forever. Sooner or later, price breaks out.",
+   "candles_to": 28,
+   "buyers": {
+    "at": 27,
+    "anchor": "low",
+    "mode": "push",
+    "travel": 1.4
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 27,
+     "part": "close",
+     "color": "gold",
+     "layer": "front",
+     "delay": 1.2
+    },
+    {
+     "type": "bigtext",
+     "text": "BREAKOUT!",
+     "color": "gold",
+     "size": 120,
+     "layer": "front",
+     "delay": 1.2
+    }
+   ]
+  },
+  {
+   "say": "Spot the range, and wait for the breakout. Follow for lesson seven.",
+   "candles_to": 29,
+   "buyers": {
+    "at": 28,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 1.0
+   },
+   "hold": 1.4
+  }
+ ],
+ "lesson": 6,
+ "speed": 1.02,
+ "gap": 0.75
+}

@@ -60,7 +60,7 @@ class Lesson:
         self.lo, self.hi = lo - pad, hi + pad
         self.x0, self.x1 = 110, 990
         self.dx = (self.x1 - self.x0) / max(1, self.N - 1)
-        self.y0, self.y1 = 520, 1430   # chart top/bottom in px
+        self.y0, self.y1 = 610, 1430   # chart top/bottom in px
 
     def px(self, i): return self.x0 + i * self.dx
     def py(self, p): return self.y1 - (p - self.lo) / (self.hi - self.lo) * (self.y1 - self.y0)
@@ -87,7 +87,7 @@ def make_audio(spec, workdir):
         p = os.path.join(workdir, f"b{n}.wav"); sf.write(p, a, sr)
         dur = len(a) / sr
         b["_t0"], b["_speak"] = t, dur
-        b["_t1"] = t + dur + b.get("hold", GAP)
+        b["_t1"] = t + dur + b.get("hold", spec.get("gap", GAP))
         paths.append((p, t)); t = b["_t1"]
     spec["_dur"] = t + 0.6
     return paths
@@ -236,7 +236,9 @@ def draw_overlay(dr, L, o, t, t_on, t_off):
         y0, y1 = L.py(o["top"]), L.py(o["bottom"])
         x0, x1 = L.px(o.get("from", 0)) - 25, L.px(o.get("to", L.N - 1)) + 25
         dr.rectangle([x0, y0, x1, y1], outline=scale(color, a), width=4)
-        if o.get("label"): tag(dr, (x0 + x1) / 2, y1 + 60, o["label"], color, a)
+        if o.get("label"):
+            ly = y0 - 50 if o.get("label_pos") == "above" else y1 + 60
+            tag(dr, o.get("label_x", (x0 + x1) / 2), ly, o["label"], color, a)
     elif kind == "ma":
         endx = lerp(L.px(0), L.px(o.get("to", L.N - 1)), ease((t - t_on) / 1.4))
         pts, x = [], L.px(o.get("from", 2))
@@ -248,7 +250,9 @@ def draw_overlay(dr, L, o, t, t_on, t_off):
         u = ease((t - t_on) / 0.8)
         dr.line([(L.px(i0), L.py(p0)), (lerp(L.px(i0), L.px(i1), u), lerp(L.py(p0), L.py(p1), u))],
                 fill=scale(color, a), width=6)
-        if o.get("label"): tag(dr, L.px(i1) - 120, L.py(p1) + o.get("label_dy", 70), o["label"], color, a)
+        if o.get("label"):
+            la = o.get("label_at", i1 - 3); lp = p0 + (p1 - p0) * (la - i0) / (i1 - i0)
+            tag(dr, L.px(la), L.py(lp) + o.get("label_dy", 70), o["label"], color, a)
     elif kind == "circle":
         i = o["at"]; cy = L.py(o["price"]) if "price" in o else L.py(sum(L.cand[int(i)][1:3]) / 2)
         r = o.get("r", 90) * (0.6 + 0.4 * ease((t - t_on) / 0.4)) * (1 + 0.04 * math.sin(t * 6))
@@ -296,7 +300,7 @@ def draw_overlay(dr, L, o, t, t_on, t_off):
         size = int(o.get("size", 110) * pop)
         f = font(size); txt = o["text"]
         tw = f.getlength(txt)
-        x, y = o.get("x", W / 2) - tw / 2, o.get("y", 470) - size / 2
+        x, y = o.get("x", W / 2) - tw / 2, o.get("y", 490) - size / 2
         dr.text((x + 6, y + 6), txt, font=f, fill=(0, 0, 0))
         dr.text((x, y), txt, font=f, fill=scale(color, a))
     elif kind == "text":
@@ -347,7 +351,10 @@ def render_frame(L, spec, sched, groups, t, BG, DUST):
     sharp = Image.new("RGB", (W, H), (0, 0, 0)); dr = ImageDraw.Draw(sharp)
     ta = ease(t / 0.6)
     dr.text((70, 120), spec.get("kicker", "").upper(), font=F_KICK, fill=scale(GOLD, ta))
-    dr.multiline_text((70, 180), spec["title"], font=F_TITLE, fill=scale(WHITE, ta), spacing=8)
+    tf = F_TITLE; sz = 84
+    while max(tf.getlength(l) for l in spec["title"].split("\n")) > 940 and sz > 50:
+        sz -= 4; tf = font(sz)
+    dr.multiline_text((70, 180), spec["title"], font=tf, fill=scale(WHITE, ta), spacing=8)
 
 
     # grid and price axis
@@ -398,7 +405,13 @@ def render_frame(L, spec, sched, groups, t, BG, DUST):
 
     overlays("front")
 
-    for name, color, off_y in (("buyers", WHITE, -4), ("sellers", COL["red"], -6)):
+    zoom_on = False
+    for b in beats:
+        for o in b.get("show", []):
+            if o["type"] == "magnify" and t >= b["_t0"] + o.get("delay", 0):
+                end = beats[o["until_beat"]]["_t0"] if "until_beat" in o else 1e9
+                if t < end - 0.3: zoom_on = True
+    for name, color, off_y in ([] if zoom_on else (("buyers", WHITE, -4), ("sellers", COL["red"], -6))):
         for k in range(3):
             pos = group_pos(L, groups[name], t - k * 0.15)
             if pos is None: continue
@@ -466,10 +479,14 @@ def main():
         # one frame near the end of each beat, as a contact sheet
         ims = []
         for b in spec["beats"]:
-            ims.append(Image.fromarray(render_frame(L, spec, sched, groups, b["_t1"] - 0.1, BG, DUST)).resize((432, 768)))
+            ims.append(Image.fromarray(render_frame(L, spec, sched, groups, b["_t0"] + 0.75 * (b["_t1"] - b["_t0"]), BG, DUST)).resize((432, 768)))
         sheet = Image.new("RGB", (432 * len(ims), 768))
         for n, im in enumerate(ims): sheet.paste(im, (432 * n, 0))
-        sheet.save(out); print("stills ->", out); return
+        sheet.save(out)
+        if "--full" in sys.argv:
+            for n, b in enumerate(spec["beats"]):
+                Image.fromarray(render_frame(L, spec, sched, groups, b["_t0"] + 0.75 * (b["_t1"] - b["_t0"]), BG, DUST)).resize((540, 960)).save(out.replace(".png", f"_b{n}.png"))
+        print("stills ->", out); return
     silent = os.path.join(work, "v.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast",

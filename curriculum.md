@@ -6,15 +6,15 @@ One 20 to 25 second video a day, in order. Mark a lesson [x] once it is posted.
 - [x] 1. What a candlestick is: open, high, low, close
 - [x] 2. Green vs red candles: buyers vs sellers
 - [x] 3. Wicks: where price got rejected
-- [ ] 4. Uptrend: higher highs and higher lows
-- [ ] 5. Downtrend: lower highs and lower lows
-- [ ] 6. Ranging markets: when price goes sideways
-- [ ] 7. Timeframes: same market, different views
+- [x] 4. Uptrend: higher highs and higher lows
+- [x] 5. Downtrend: lower highs and lower lows
+- [x] 6. Ranging markets: when price goes sideways
+- [x] 7. Timeframes: same market, different views
 
 ## Part 2: Key levels
-- [ ] 8. Support: the floor
-- [ ] 9. Resistance: the ceiling
-- [ ] 10. Old support becomes new resistance
+- [x] 8. Support: the floor
+- [x] 9. Resistance: the ceiling
+- [x] 10. Old support becomes new resistance
 - [ ] 11. Breakouts
 - [ ] 12. Fake breakouts (traps)
 - [ ] 13. Trendlines

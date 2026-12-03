@@ -1,0 +1,180 @@
+{
+ "kicker": "Trading course · Lesson 7",
+ "title": "Timeframes:\nsame market, different view",
+ "closes": [
+  52.0,
+  52.88,
+  54.08,
+  54.66,
+  56.34,
+  57.23,
+  58.0,
+  57.35,
+  55.83,
+  55.0,
+  56.74,
+  58.71,
+  64.5,
+  63.07,
+  66.0,
+  65.13,
+  63.91,
+  63.0,
+  65.14,
+  66.82,
+  68.07,
+  70.0
+ ],
+ "first_open": 51,
+ "seed": 7,
+ "candle_overrides": {
+  "12": {
+   "o": 57.5,
+   "h": 66.5,
+   "l": 55.8,
+   "c": 64.5
+  }
+ },
+ "beats": [
+  {
+   "say": "The same market can look completely different depending on your timeframe.",
+   "candles_to": 11
+  },
+  {
+   "say": "Every candle covers a set amount of time.",
+   "candles_to": 14
+  },
+  {
+   "say": "It could be one minute, one hour, or one full day.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "1 MIN · 1 HOUR · 1 DAY",
+     "color": "gold",
+     "size": 64,
+     "layer": "front",
+     "until_beat": 3
+    }
+   ]
+  },
+  {
+   "say": "Let's zoom into this one daily candle.",
+   "focus": [
+    12
+   ],
+   "show": [
+    {
+     "type": "circle",
+     "at": 12,
+     "r": 120,
+     "color": "gold",
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "Inside it, price went up and down again and again.",
+   "show": [
+    {
+     "type": "magnify",
+     "at": 12,
+     "path": [
+      57.5,
+      60,
+      55.8,
+      59,
+      57,
+      63,
+      60.5,
+      66.5,
+      62.5,
+      64.5
+     ],
+     "dur": 7.0,
+     "layer": "front",
+     "until_beat": 6,
+     "labels": [
+      {
+       "part": "low",
+       "text": "LOW",
+       "color": "red",
+       "after": 0.3
+      },
+      {
+       "part": "high",
+       "text": "HIGH",
+       "color": "green",
+       "after": 0.85
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "On a smaller timeframe, you would see every one of those moves as its own candle."
+  },
+  {
+   "say": "Higher timeframes show the big picture and the main trend.",
+   "focus": [],
+   "show": [
+    {
+     "type": "trendline",
+     "p0": [
+      0,
+      50.5
+     ],
+     "p1": [
+      21,
+      67.5
+     ],
+     "color": "blue",
+     "label": "MAIN TREND",
+     "label_dy": 80,
+     "label_at": 7
+    },
+    {
+     "type": "bigtext",
+     "text": "BIG PICTURE",
+     "color": "blue",
+     "size": 100,
+     "layer": "front",
+     "until_beat": 7
+    }
+   ]
+  },
+  {
+   "say": "Lower timeframes show the details, and help you time your entry.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "THE DETAILS",
+     "color": "gold",
+     "size": 100,
+     "layer": "front",
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "Smart traders check the big trend first, then zoom in to find an entry.",
+   "candles_to": 21,
+   "buyers": {
+    "at": 17,
+    "anchor": "low",
+    "mode": "push",
+    "travel": 1.6
+   }
+  },
+  {
+   "say": "Start with the daily chart, then go smaller. Follow for lesson eight.",
+   "buyers": {
+    "at": 20,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 1.2
+   },
+   "hold": 0.9
+  }
+ ],
+ "lesson": 7
+}
