@@ -1,0 +1,209 @@
+{
+ "lesson": 15,
+ "kicker": "Trading course · Lesson 15",
+ "title": "Moving averages:\nsee the real trend",
+ "closes": [
+  50.0,
+  51.91,
+  53.74,
+  55.0,
+  54.14,
+  52.5,
+  54.5,
+  55.79,
+  58.0,
+  57.33,
+  56.0,
+  59.02,
+  60.79,
+  63.0,
+  61.72,
+  60.5,
+  63.0,
+  65.18,
+  68.13,
+  70.0,
+  69.16,
+  68.0,
+  64.5,
+  63.47,
+  62.23,
+  61.0,
+  62.04,
+  63.0,
+  59.86,
+  58.0
+ ],
+ "first_open": 49,
+ "seed": 15,
+ "candle_overrides": {
+  "22": {
+   "o": 67.8,
+   "c": 64.5,
+   "h": 68.2,
+   "l": 64.0
+  }
+ },
+ "beats": [
+  {
+   "say": "One simple line can clean up even the messiest chart.",
+   "caption": "",
+   "candles_to": 6,
+   "show": [
+    {
+     "type": "hook",
+     "text": "One line that\n*cleans up*\na messy chart",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Price charts are noisy. Up, down, up, down.",
+   "candles_to": 15
+  },
+  {
+   "say": "A moving average smooths all that noise into one line.",
+   "candles_to": 19,
+   "mood": "bull",
+   "show": [
+    {
+     "type": "ma",
+     "to": 29,
+     "label": "MOVING AVERAGE",
+     "label_x": 760,
+     "label_y": 1380
+    }
+   ]
+  },
+  {
+   "say": "It's simply the average closing price of the last few candles.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "AVERAGE OF RECENT CLOSES",
+     "color": "blue",
+     "size": 66,
+     "y": 470,
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "When price stays above the line, buyers are in control.",
+   "candles_to": 21,
+   "buyers": {
+    "at": 19,
+    "anchor": "ma",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.8,
+    "shout": "ABOVE!"
+   }
+  },
+  {
+   "say": "Now watch this candle.",
+   "candles_to": 22,
+   "camera": {
+    "zoom": 1.6,
+    "at": 22,
+    "price": 66
+   },
+   "mood": "gold"
+  },
+  {
+   "say": "It just closed below the line. A, strength. Or B, weakness. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "CLOSED *BELOW* THE LINE...",
+     "a": "STRENGTH",
+     "b": "WEAKNESS",
+     "answer": "b",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 7,
+     "until_beat": 8
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "Weakness. A close below the average is often an early warning that the trend is losing steam.",
+   "candles_to": 27,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.3,
+    "at": 25,
+    "price": 63
+   },
+   "buyers": {
+    "at": 19,
+    "hide": true
+   },
+   "sellers": {
+    "at": 24,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.4,
+    "shout": "BELOW!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 22,
+     "part": "close",
+     "color": "red",
+     "layer": "front",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Popular settings are the twenty, fifty and two hundred period averages.",
+   "candles_to": 29,
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "20 · 50 · 200",
+     "color": "blue",
+     "size": 120,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Want to know which moving average I actually use? Comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 10
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Which average do you use? Tell me below, and follow for lesson sixteen.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 16"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}

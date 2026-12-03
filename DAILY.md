@@ -18,7 +18,7 @@
    - Check the day: 0. step below also skips if a lesson is already scheduled for today OR a later day.
      `until_beat` removes an overlay when that beat starts; `layer: "front"` draws over candles.
    - Colors: green, red, blue, gold, white, purple. Last beat ends with "Follow for lesson NN+1."
-   - Total spoken text 95 to 115 words so the video is 40 to 48 seconds long (Kenon wants at least 40 seconds).
+   - Total spoken text: see Viral format below (120 to 140 words).
    - Good models: lessons/lesson_04.json to lesson_10.json. Trendlines take label_at; zones take label_pos "above" and label_x; bigtext takes y.
    - Stickmen hide automatically while a magnify panel is up.
 3. Render the stills sheet, look at it, fix overlaps (labels on candles, captions over 3 lines), then render the video.
@@ -27,3 +27,19 @@
    https://raw.githubusercontent.com/Kenonjoshua-blip/Trading-lessons/main/videos/lesson_NN.mp4
    on every connected network (TikTok, YouTube short, Instagram REEL if connected), with a caption,
    hashtags, "Not financial advice. Education only.", and AI-generated flags set.
+
+
+## Viral format (lesson 11 onward) - REQUIRED
+Use `tools_lesson_builder.py` as the model: its `B` class builds beats with `hook`, `quiz`, `cta` and `follow`.
+Every lesson must have, in this order:
+1. HOOK beat (b.hook): a bold scroll-stopping line in the first 2 seconds, 3 short lines, gold *highlights*.
+2. Teaching beats with camera moves (`"camera": {"zoom": 1.4-1.8, "at": idx, "price": p}`, reset with {"zoom": 1.0}),
+   `mood` (bull, bear, gold, neutral), stickmen with `shout` speech bubbles, bursts, bigtext, magnify zoom panel.
+3. QUIZ beat (b.quiz): "What happens next? A ... or B ... Comment your answer!" Candles stop before the answer.
+4. REVEAL beat right after the quiz: reveal candles, burst, bigtext, stickmen reacting.
+5. More teaching (risk, stop loss, the key lesson).
+6. CTA beat (b.cta): always "Comment TRADE, and I'll show you (how I trade ...)".
+7. FOLLOW beat (b.follow): ask a question people answer in the comments, then "follow for lesson NN+1".
+Length: 120 to 140 spoken words, 11 to 12 beats (about 50 to 60 seconds). Captions over 3 lines shrink automatically,
+but keep each sentence short. Bigtext/text that should not overlap a quiz must end (until_beat) before the quiz beat.
+Sound effects and music are added automatically by engine.py.

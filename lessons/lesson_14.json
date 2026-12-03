@@ -1,0 +1,259 @@
+{
+ "lesson": 14,
+ "kicker": "Trading course · Lesson 14",
+ "title": "Supply and demand:\nwhere big money waits",
+ "closes": [
+  71.0,
+  67.71,
+  63.24,
+  61.0,
+  60.6,
+  61.2,
+  60.4,
+  61.0,
+  64.0,
+  68.8,
+  71.1,
+  76.0,
+  74.56,
+  72.09,
+  71.0,
+  68.53,
+  66.84,
+  64.9,
+  62.5,
+  61.6,
+  64.33,
+  65.73,
+  68.0,
+  69.26,
+  70.84,
+  72.75,
+  74.0,
+  75.63,
+  76.37,
+  78.0
+ ],
+ "first_open": 72,
+ "seed": 14,
+ "candle_overrides": {
+  "9": {
+   "o": 64.2,
+   "c": 70,
+   "h": 70.4,
+   "l": 64.0
+  },
+  "19": {
+   "l": 60.0,
+   "o": 62.4,
+   "c": 63.2
+  }
+ },
+ "beats": [
+  {
+   "say": "Big money leaves footprints on the chart. Here's how to spot them.",
+   "caption": "",
+   "candles_to": 3,
+   "show": [
+    {
+     "type": "hook",
+     "text": "Big money leaves\n*footprints*\non the chart",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Look here. Price pauses in a tight little base.",
+   "candles_to": 7,
+   "camera": {
+    "zoom": 1.6,
+    "at": 5,
+    "price": 61
+   },
+   "show": [
+    {
+     "type": "text",
+     "text": "TIGHT BASE",
+     "color": "gold",
+     "y": 470,
+     "until_beat": 2
+    }
+   ]
+  },
+  {
+   "say": "Then it explodes higher.",
+   "candles_to": 11,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 9,
+     "part": "close",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.2
+    },
+    {
+     "type": "bigtext",
+     "text": "EXPLOSION",
+     "color": "green",
+     "size": 120,
+     "y": 470,
+     "until_beat": 3
+    }
+   ]
+  },
+  {
+   "say": "That base is a demand zone. Big buyers placed huge orders there.",
+   "show": [
+    {
+     "type": "zone",
+     "top": 61.9,
+     "bottom": 59.9,
+     "from": 3,
+     "to": 29,
+     "color": "green",
+     "label": "DEMAND ZONE",
+     "label_x": 300
+    }
+   ]
+  },
+  {
+   "say": "Not all their orders got filled, so many traders expect them to buy again if price returns.",
+   "show": [
+    {
+     "type": "magnify",
+     "at": 9,
+     "path": [
+      64.2,
+      64.0,
+      66,
+      65.5,
+      68.5,
+      70.4,
+      70
+     ],
+     "dur": 4.4,
+     "until_beat": 5,
+     "labels": [
+      {
+       "part": "close",
+       "text": "BIG BUYERS",
+       "color": "green",
+       "after": 0.85
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Now price drifts all the way back down to the zone.",
+   "candles_to": 18,
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.5,
+    "at": 18,
+    "price": 64
+   }
+  },
+  {
+   "say": "What happens at the zone? A, bounce. Or B, crash right through. Comment below!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHAT HAPPENS *NEXT?*",
+     "a": "BOUNCE",
+     "b": "CRASH",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 7,
+     "until_beat": 8
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "Bounce! The buyers were still waiting.",
+   "candles_to": 21,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.5,
+    "at": 19,
+    "price": 63
+   },
+   "buyers": {
+    "at": 19,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 0.8,
+    "shout": "WE'RE BACK!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 19,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Supply zones are the same idea, upside down. A tight base before a big drop, where sellers wait.",
+   "candles_to": 29,
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "text",
+     "text": "SUPPLY ZONE = SELLERS WAITING",
+     "color": "red",
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Want to see how I mark zones on my own charts? Comment TRADE, and I'll show you.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 10
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Do you trade zones or exact lines? Tell me below, and follow for lesson fifteen.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 15"
+    }
+   ],
+   "hold": 1.2,
+   "buyers": {
+    "at": 27,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 1.2
+   }
+  }
+ ],
+ "gap": 0.55
+}

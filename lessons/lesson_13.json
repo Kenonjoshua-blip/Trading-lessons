@@ -1,0 +1,266 @@
+{
+ "lesson": 13,
+ "kicker": "Trading course · Lesson 13",
+ "title": "Trendlines: the line\npros never ignore",
+ "closes": [
+  52.0,
+  53.74,
+  56.38,
+  57.42,
+  60.0,
+  58.54,
+  57.37,
+  56.2,
+  59.01,
+  60.37,
+  62.94,
+  65.0,
+  63.38,
+  62.18,
+  61.2,
+  63.71,
+  65.68,
+  68.14,
+  70.0,
+  68.68,
+  67.46,
+  66.2,
+  67.64,
+  69.5,
+  71.1,
+  73.5,
+  70.83,
+  69.09,
+  67.0,
+  64.0
+ ],
+ "first_open": 51,
+ "seed": 13,
+ "candle_overrides": {
+  "7": {
+   "l": 55.6
+  },
+  "14": {
+   "l": 60.6
+  },
+  "21": {
+   "l": 65.6
+  },
+  "28": {
+   "o": 70.4,
+   "c": 67,
+   "h": 70.8,
+   "l": 66.6
+  }
+ },
+ "beats": [
+  {
+   "say": "This is the simplest line on any chart, and pros never ignore it.",
+   "caption": "",
+   "candles_to": 6,
+   "show": [
+    {
+     "type": "hook",
+     "text": "The *simplest* line\non any chart that\npros *never* ignore",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "In an uptrend, find two higher lows.",
+   "candles_to": 14,
+   "mood": "bull",
+   "show": [
+    {
+     "type": "tag",
+     "at": 7,
+     "part": "low",
+     "text": "LOW 1",
+     "dx": 170,
+     "dy": 60,
+     "color": "gold",
+     "layer": "front",
+     "until_beat": 4
+    },
+    {
+     "type": "tag",
+     "at": 14,
+     "part": "low",
+     "text": "LOW 2",
+     "dx": 170,
+     "dy": 60,
+     "color": "gold",
+     "layer": "front",
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "Now connect them, and extend the line forward.",
+   "show": [
+    {
+     "type": "trendline",
+     "p0": [
+      7,
+      55.6
+     ],
+     "p1": [
+      29,
+      71.31
+     ],
+     "color": "blue",
+     "label": "TRENDLINE",
+     "label_dy": 70,
+     "label_at": 10
+    }
+   ]
+  },
+  {
+   "say": "Price climbs again, then comes back down toward the line.",
+   "candles_to": 20,
+   "camera": {
+    "zoom": 1.5,
+    "at": 20,
+    "price": 67
+   }
+  },
+  {
+   "say": "Third touch is coming. A, bounce. Or B, break. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHAT HAPPENS *NEXT?*",
+     "a": "BOUNCE",
+     "b": "BREAK",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 5,
+     "until_beat": 6
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "Bounce! Buyers defend the trendline again.",
+   "candles_to": 23,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.5,
+    "at": 21,
+    "price": 67
+   },
+   "buyers": {
+    "at": 21,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 0.9,
+    "shout": "HOLD IT!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 21,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.4
+    },
+    {
+     "type": "bigtext",
+     "text": "3 TOUCHES",
+     "color": "gold",
+     "size": 110,
+     "y": 470,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "The more touches, the more traders are watching that line, and the more it matters.",
+   "candles_to": 25,
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "But no trendline lasts forever.",
+   "candles_to": 28,
+   "mood": "bear",
+   "buyers": {
+    "at": 21,
+    "hide": true
+   },
+   "camera": {
+    "zoom": 1.5,
+    "at": 28,
+    "price": 69
+   },
+   "sellers": {
+    "at": 27,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.0,
+    "shout": "BROKEN!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 28,
+     "part": "close",
+     "color": "red",
+     "layer": "front",
+     "delay": 1.0
+    }
+   ]
+  },
+  {
+   "say": "When price closes below it, the uptrend may be ending. Time to be careful.",
+   "candles_to": 29,
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "LINE BROKEN",
+     "color": "red",
+     "size": 110,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Want to see how I draw trendlines on real charts? Comment TRADE, and I'll show you.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 10
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "How many touches do you need before you trust a line? Tell me below, and follow for lesson fourteen.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 14"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}

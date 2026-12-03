@@ -1,0 +1,261 @@
+{
+ "lesson": 16,
+ "kicker": "Trading course · Lesson 16",
+ "title": "Buy the pullback,\nnot the top",
+ "closes": [
+  50.0,
+  52.03,
+  54.07,
+  55.62,
+  58.56,
+  60.0,
+  59.32,
+  58.49,
+  57.88,
+  57.0,
+  59.57,
+  62.11,
+  63.73,
+  66.0,
+  65.01,
+  64.61,
+  63.74,
+  63.0,
+  65.44,
+  66.83,
+  69.71,
+  72.0,
+  71.2,
+  70.27,
+  69.0,
+  71.77,
+  73.94,
+  75.79,
+  78.0
+ ],
+ "first_open": 49,
+ "seed": 16,
+ "candle_overrides": {},
+ "beats": [
+  {
+   "say": "Stop chasing green candles. Do this instead.",
+   "caption": "",
+   "candles_to": 5,
+   "show": [
+    {
+     "type": "hook",
+     "text": "Stop *chasing*\ngreen candles.\nDo *this* instead",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "In a strong uptrend, price rarely moves in a straight line.",
+   "candles_to": 9,
+   "mood": "bull"
+  },
+  {
+   "say": "It runs, pulls back, then runs again.",
+   "candles_to": 13,
+   "show": [
+    {
+     "type": "ma",
+     "to": 28,
+     "label": "MOVING AVERAGE",
+     "label_x": 760,
+     "label_y": 1390
+    }
+   ]
+  },
+  {
+   "say": "And those pullbacks often stop right at the moving average.",
+   "camera": {
+    "zoom": 1.6,
+    "at": 9,
+    "price": 58
+   },
+   "buyers": {
+    "at": 9,
+    "anchor": "ma",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.2,
+    "shout": "BOUNCE!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 9,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 1.0
+    }
+   ]
+  },
+  {
+   "say": "Second pullback. Same thing.",
+   "candles_to": 19,
+   "camera": {
+    "zoom": 1.6,
+    "at": 17,
+    "price": 64
+   },
+   "buyers": {
+    "at": 17,
+    "anchor": "ma",
+    "mode": "push",
+    "travel": 1.4
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 17,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 1.0
+    }
+   ]
+  },
+  {
+   "say": "Now a third pullback is coming.",
+   "candles_to": 23,
+   "camera": {
+    "zoom": 1.6,
+    "at": 23,
+    "price": 70
+   },
+   "mood": "gold"
+  },
+  {
+   "say": "What do buyers do here? A, defend the line. Or B, give up. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHAT HAPPENS *NEXT?*",
+     "a": "DEFEND",
+     "b": "GIVE UP",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 7,
+     "until_beat": 8
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "They defend it again!",
+   "candles_to": 25,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.5,
+    "at": 24,
+    "price": 70
+   },
+   "buyers": {
+    "at": 24,
+    "anchor": "ma",
+    "mode": "cheer",
+    "travel": 1.0,
+    "shout": "AGAIN!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 24,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Instead of chasing the top, patient traders wait for price to come back to the line.",
+   "candles_to": 28,
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "arrow",
+     "at": 25,
+     "label": "ENTRY",
+     "color": "green",
+     "layer": "front"
+    },
+    {
+     "type": "bigtext",
+     "text": "PATIENCE PAYS",
+     "color": "gold",
+     "size": 110,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Stop loss below the pullback, and the next high as a target.",
+   "show": [
+    {
+     "type": "level",
+     "price": 65.5,
+     "from": 20,
+     "to": 28,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP LOSS",
+     "label_x": 860,
+     "label_dy": 50
+    },
+    {
+     "type": "level",
+     "price": 78,
+     "from": 22,
+     "to": 28,
+     "dashed": true,
+     "color": "green",
+     "label": "TARGET",
+     "label_x": 860,
+     "label_dy": -50
+    }
+   ]
+  },
+  {
+   "say": "Want to see how I trade pullbacks step by step? Comment TRADE, and I'll show you.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 11
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Are you a chaser or a waiter? Be honest below, and follow for lesson seventeen.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 17"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55,
+ "wick_to_ma": [
+  9,
+  17,
+  24
+ ]
+}

@@ -15,18 +15,18 @@ One 20 to 25 second video a day, in order. Mark a lesson [x] once it is posted.
 - [x] 8. Support: the floor
 - [x] 9. Resistance: the ceiling
 - [x] 10. Old support becomes new resistance
-- [ ] 11. Breakouts
-- [ ] 12. Fake breakouts (traps)
-- [ ] 13. Trendlines
-- [ ] 14. Supply and demand zones
+- [x] 11. Breakouts
+- [x] 12. Fake breakouts (traps)
+- [x] 13. Trendlines
+- [x] 14. Supply and demand zones
 
 ## Part 3: Tools and entries
-- [ ] 15. Moving averages
-- [ ] 16. Buying the pullback to the moving average
-- [ ] 17. Pin bar candle
-- [ ] 18. Engulfing candle
-- [ ] 19. Doji candle
-- [ ] 20. Waiting for confirmation
+- [x] 15. Moving averages
+- [x] 16. Buying the pullback to the moving average
+- [x] 17. Pin bar candle
+- [x] 18. Engulfing candle
+- [x] 19. Doji candle
+- [x] 20. Waiting for confirmation
 
 ## Part 4: Risk management
 - [ ] 21. Stop loss

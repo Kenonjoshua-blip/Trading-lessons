@@ -1,0 +1,282 @@
+{
+ "lesson": 12,
+ "kicker": "Trading course · Lesson 12",
+ "title": "Fake breakouts:\nthe bull trap",
+ "closes": [
+  63.0,
+  64.54,
+  67.46,
+  69.5,
+  66.46,
+  64.66,
+  61.0,
+  64.06,
+  66.71,
+  69.5,
+  67.54,
+  63.41,
+  61.0,
+  64.32,
+  66.19,
+  69.0,
+  70.0,
+  71.3,
+  66.0,
+  64.25,
+  62.0,
+  61.22,
+  59.92,
+  58.5,
+  57.69,
+  56.94,
+  55.58,
+  55.0
+ ],
+ "first_open": 62,
+ "seed": 12,
+ "candle_overrides": {
+  "3": {
+   "h": 70.4
+  },
+  "9": {
+   "h": 70.4
+  },
+  "6": {
+   "l": 59.8
+  },
+  "12": {
+   "l": 59.8
+  },
+  "17": {
+   "o": 70.0,
+   "h": 74.2,
+   "l": 69.6,
+   "c": 71.3
+  },
+  "18": {
+   "o": 71.2,
+   "h": 71.8,
+   "l": 65.6,
+   "c": 66
+  }
+ },
+ "beats": [
+  {
+   "say": "That breakout you just bought? It might be a trap.",
+   "caption": "",
+   "candles_to": 10,
+   "show": [
+    {
+     "type": "hook",
+     "text": "That breakout\nyou just bought?\nIt was a *trap*",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Price has been ranging under a ceiling for a while.",
+   "candles_to": 16,
+   "show": [
+    {
+     "type": "level",
+     "price": 70.4,
+     "from": 0,
+     "to": 27,
+     "color": "red",
+     "label": "RESISTANCE",
+     "label_x": 300,
+     "label_dy": -55
+    }
+   ]
+  },
+  {
+   "say": "Then it pops above. Everyone thinks it's a breakout.",
+   "candles_to": 17,
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.6,
+    "at": 17,
+    "price": 70
+   },
+   "buyers": {
+    "at": 17,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY BUY!"
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "BREAKOUT?",
+     "color": "gold",
+     "size": 110,
+     "y": 470,
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "Should you buy right now? A, yes, buy it. Or B, wait. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "BUY THIS *BREAKOUT?*",
+     "a": "BUY NOW",
+     "b": "WAIT",
+     "answer": "b",
+     "a_color": "green",
+     "b_color": "gold",
+     "reveal_beat": 4,
+     "until_beat": 5
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "Wait! It was a trap. Price snaps right back inside the range.",
+   "candles_to": 18,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.6,
+    "at": 18,
+    "price": 68
+   },
+   "buyers": {
+    "at": 17,
+    "hide": true
+   },
+   "sellers": {
+    "at": 18,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 0.8,
+    "shout": "GOTCHA!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 18,
+     "part": "close",
+     "color": "red",
+     "layer": "front"
+    },
+    {
+     "type": "bigtext",
+     "text": "FAKEOUT!",
+     "color": "red",
+     "size": 130,
+     "y": 470,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Here's the clue. The breakout candle left a long wick and couldn't hold above the level.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 17,
+     "path": [
+      70.0,
+      71.5,
+      74.2,
+      72.5,
+      71.3
+     ],
+     "dur": 4.2,
+     "until_beat": 6,
+     "labels": [
+      {
+       "part": "high",
+       "text": "REJECTED",
+       "color": "red",
+       "after": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Buyers who chased are now stuck, and their stop losses push price even lower.",
+   "candles_to": 24,
+   "camera": {
+    "zoom": 1.4,
+    "at": 21,
+    "price": 61
+   },
+   "sellers": {
+    "at": 22,
+    "anchor": "high",
+    "mode": "pushdown",
+    "travel": 1.6
+   },
+   "show": [
+    {
+     "type": "text",
+     "text": "TRAPPED BUYERS",
+     "color": "red",
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "The fix is simple. Wait for a candle to close and hold above the level before you trust it.",
+   "candles_to": 27,
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "CLOSE + HOLD",
+     "color": "green",
+     "size": 110,
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "Want to see how I avoid traps like this? Comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 9
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Have you ever been trapped by a fake breakout? Tell me below, and follow for lesson thirteen.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 13"
+    }
+   ],
+   "hold": 1.2,
+   "sellers": {
+    "at": 26,
+    "anchor": "high",
+    "mode": "cheer",
+    "travel": 1.0
+   }
+  }
+ ],
+ "gap": 0.55
+}

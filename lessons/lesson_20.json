@@ -1,0 +1,293 @@
+{
+ "lesson": 20,
+ "kicker": "Trading course · Lesson 20",
+ "title": "Wait for\nconfirmation",
+ "closes": [
+  72.0,
+  70.07,
+  68.86,
+  67.05,
+  65.85,
+  64.6,
+  64.3,
+  65.2,
+  63.36,
+  61.04,
+  58.5,
+  57.82,
+  57.29,
+  56.5,
+  56.03,
+  55.6,
+  55.5,
+  58.6,
+  59.75,
+  60.63,
+  61.5,
+  61.13,
+  60.8,
+  61.77,
+  63.42,
+  64.5,
+  64.26,
+  63.8,
+  65.79,
+  68.0
+ ],
+ "first_open": 73,
+ "seed": 20,
+ "candle_overrides": {
+  "6": {
+   "l": 63.9
+  },
+  "8": {
+   "o": 64.6,
+   "c": 61.5,
+   "h": 64.9,
+   "l": 61.2
+  },
+  "16": {
+   "o": 55.9,
+   "h": 56.2,
+   "l": 54.6,
+   "c": 55.5
+  },
+  "17": {
+   "o": 55.6,
+   "h": 59.0,
+   "l": 55.3,
+   "c": 58.6
+  }
+ },
+ "beats": [
+  {
+   "say": "This one habit can save beginners a lot of money.",
+   "caption": "",
+   "candles_to": 4,
+   "show": [
+    {
+     "type": "hook",
+     "text": "The *number one* habit\nthat saves beginners\n*money*",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Price falls to a support level.",
+   "candles_to": 6,
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "level",
+     "price": 63.9,
+     "from": 0,
+     "to": 12,
+     "color": "green",
+     "label": "SUPPORT",
+     "label_x": 260,
+     "label_dy": 55,
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "An impatient trader buys the moment it touches.",
+   "camera": {
+    "zoom": 1.6,
+    "at": 6,
+    "price": 65
+   },
+   "buyers": {
+    "at": 6,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY NOW!"
+   }
+  },
+  {
+   "say": "And support breaks. Stopped out.",
+   "candles_to": 10,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.3,
+    "at": 8,
+    "price": 62
+   },
+   "buyers": {
+    "at": 6,
+    "hide": true
+   },
+   "sellers": {
+    "at": 8,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 0.9,
+    "shout": "THANKS!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 8,
+     "part": "close",
+     "color": "red",
+     "layer": "front",
+     "delay": 0.5
+    },
+    {
+     "type": "bigtext",
+     "text": "STOPPED OUT",
+     "color": "red",
+     "size": 110,
+     "y": 470,
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "Now price reaches the next support.",
+   "candles_to": 16,
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.6,
+    "at": 15,
+    "price": 57
+   },
+   "sellers": {
+    "at": 8,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 54.6,
+     "from": 10,
+     "to": 29,
+     "color": "green",
+     "label": "SUPPORT 2",
+     "label_x": 860,
+     "label_dy": 55
+    }
+   ]
+  },
+  {
+   "say": "What should you do? A, buy right now. Or B, wait for a strong green close. Comment below!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHAT DO *YOU* DO?",
+     "a": "BUY NOW",
+     "b": "WAIT",
+     "answer": "b",
+     "a_color": "red",
+     "b_color": "green",
+     "reveal_beat": 6,
+     "until_beat": 7
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "Wait. Let the market prove it first.",
+   "candles_to": 17,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.6,
+    "at": 17,
+    "price": 57
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 17,
+     "part": "close",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.8
+    },
+    {
+     "type": "bigtext",
+     "text": "CONFIRMED",
+     "color": "green",
+     "size": 120,
+     "y": 470,
+     "until_beat": 7
+    }
+   ]
+  },
+  {
+   "say": "A strong close away from support shows buyers are really stepping in.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 17,
+     "path": [
+      55.6,
+      55.3,
+      56.5,
+      56.0,
+      58.0,
+      59.0,
+      58.6
+     ],
+     "dur": 4.2,
+     "until_beat": 8,
+     "labels": [
+      {
+       "part": "close",
+       "text": "STRONG CLOSE",
+       "color": "green",
+       "after": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "You might miss a few moves. But you'll dodge a lot of traps.",
+   "candles_to": 29,
+   "buyers": {
+    "at": 27,
+    "anchor": "low",
+    "mode": "cheer",
+    "enter_x": -100,
+    "travel": 1.6,
+    "shout": "PATIENCE!"
+   }
+  },
+  {
+   "say": "Want to see my exact confirmation rules? Comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 10
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Are you patient, or do you jump in early? Tell me below, and follow for lesson twenty one.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 21"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}

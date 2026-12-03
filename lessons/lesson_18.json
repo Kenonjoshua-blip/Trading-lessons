@@ -1,0 +1,251 @@
+{
+ "lesson": 18,
+ "kicker": "Trading course · Lesson 18",
+ "title": "The engulfing candle:\na takeover",
+ "closes": [
+  74.0,
+  72.82,
+  71.15,
+  70.11,
+  69.0,
+  70.0,
+  68.33,
+  66.68,
+  65.3,
+  64.0,
+  64.5,
+  62.54,
+  61.0,
+  64.5,
+  65.47,
+  66.5,
+  66.08,
+  65.8,
+  67.4,
+  68.14,
+  69.5,
+  69.1,
+  68.8,
+  70.48,
+  71.37,
+  73.0
+ ],
+ "first_open": 75,
+ "seed": 18,
+ "candle_overrides": {
+  "12": {
+   "o": 61.9,
+   "h": 62.3,
+   "l": 60.7,
+   "c": 61.0
+  },
+  "13": {
+   "o": 60.6,
+   "h": 65.0,
+   "l": 60.2,
+   "c": 64.5
+  }
+ },
+ "beats": [
+  {
+   "say": "When you see this, sellers are in serious trouble.",
+   "caption": "",
+   "candles_to": 6,
+   "show": [
+    {
+     "type": "hook",
+     "text": "When you see *this*,\nsellers are in\n*trouble*",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Price is sliding lower. Sellers are in charge.",
+   "candles_to": 11,
+   "mood": "bear",
+   "sellers": {
+    "at": 10,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": -100,
+    "travel": 1.6
+   }
+  },
+  {
+   "say": "Here's a small red candle. Sellers still pushing.",
+   "candles_to": 12,
+   "focus": [
+    12
+   ],
+   "camera": {
+    "zoom": 1.8,
+    "at": 12.5,
+    "price": 62
+   },
+   "show": [
+    {
+     "type": "tag",
+     "at": 12,
+     "part": "high",
+     "text": "SMALL RED",
+     "dx": -190,
+     "dy": -50,
+     "side": -1,
+     "color": "red",
+     "layer": "front",
+     "until_beat": 5
+    }
+   ]
+  },
+  {
+   "say": "Then the next candle opens lower, but closes way above it.",
+   "candles_to": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "mood": "gold",
+   "sellers": {
+    "at": 10,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "tag",
+     "at": 13,
+     "part": "close",
+     "text": "BIG GREEN",
+     "dx": 190,
+     "dy": -40,
+     "color": "green",
+     "layer": "front",
+     "until_beat": 5
+    },
+    {
+     "type": "burst",
+     "at": 13,
+     "part": "close",
+     "color": "green",
+     "layer": "front",
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "say": "The green body completely swallows the red one. That's a bullish engulfing.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "ENGULFED!",
+     "color": "green",
+     "size": 130,
+     "y": 470,
+     "until_beat": 5
+    },
+    {
+     "type": "zone",
+     "top": 65.4,
+     "bottom": 59.8,
+     "from": 12,
+     "to": 13,
+     "color": "gold",
+     "until_beat": 5
+    }
+   ]
+  },
+  {
+   "say": "Who's in control now? A, buyers. Or B, sellers. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHO'S IN *CONTROL* NOW?",
+     "a": "BUYERS",
+     "b": "SELLERS",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 6,
+     "until_beat": 7
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3,
+   "focus": []
+  },
+  {
+   "say": "Buyers! They took over in a single candle, and price kept climbing.",
+   "candles_to": 20,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.4,
+    "at": 17,
+    "price": 66
+   },
+   "buyers": {
+    "at": 16,
+    "anchor": "low",
+    "mode": "cheer",
+    "enter_x": -100,
+    "travel": 1.2,
+    "shout": "OURS NOW!"
+   }
+  },
+  {
+   "say": "The bearish version is the opposite. A big red candle swallowing a green one, often at resistance.",
+   "candles_to": 25,
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "text",
+     "text": "BEARISH ENGULFING = OPPOSITE",
+     "color": "red",
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "Like every pattern, it works best at key levels, with confirmation.",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "LEVEL + PATTERN",
+     "color": "gold",
+     "size": 100,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Want to see how I use engulfing candles in my trades? Comment TRADE, and I'll show you.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 10
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Bullish or bearish engulfing, which one have you seen more? Tell me below, and follow for lesson nineteen.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 19"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}

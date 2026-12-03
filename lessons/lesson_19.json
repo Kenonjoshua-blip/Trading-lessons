@@ -1,0 +1,230 @@
+{
+ "lesson": 19,
+ "kicker": "Trading course · Lesson 19",
+ "title": "The doji: when\nnobody wins",
+ "closes": [
+  55.0,
+  56.77,
+  58.3,
+  59.89,
+  61.0,
+  60.26,
+  59.5,
+  60.72,
+  62.64,
+  64.53,
+  66.0,
+  65.5,
+  67.72,
+  70.0,
+  70.25,
+  68.48,
+  67.0,
+  67.34,
+  67.8,
+  66.33,
+  65.38,
+  63.5,
+  63.81,
+  64.2,
+  61.99,
+  60.0
+ ],
+ "first_open": 54,
+ "seed": 19,
+ "candle_overrides": {
+  "14": {
+   "o": 70.2,
+   "h": 72.6,
+   "l": 67.9,
+   "c": 70.25
+  }
+ },
+ "beats": [
+  {
+   "say": "This candle says nothing. And that's exactly the point.",
+   "caption": "",
+   "candles_to": 6,
+   "show": [
+    {
+     "type": "hook",
+     "text": "This candle says\n*nothing*...\nthat's the point",
+     "sub": "WATCH TILL THE END",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Price has been rising nicely. Buyers look strong.",
+   "candles_to": 13,
+   "mood": "bull",
+   "buyers": {
+    "at": 12,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.6
+   }
+  },
+  {
+   "say": "Then this candle appears.",
+   "candles_to": 14,
+   "camera": {
+    "zoom": 1.8,
+    "at": 14,
+    "price": 70
+   },
+   "mood": "gold",
+   "buyers": {
+    "at": 12,
+    "hide": true
+   }
+  },
+  {
+   "say": "Inside it, price went up, went down, and finished right where it started.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 14,
+     "path": [
+      70.2,
+      71.6,
+      68.6,
+      72.6,
+      69.0,
+      67.9,
+      70.25
+     ],
+     "dur": 4.4,
+     "until_beat": 4,
+     "labels": [
+      {
+       "part": "open",
+       "text": "OPEN = CLOSE",
+       "color": "gold",
+       "after": 0.95
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Open and close almost the same. Buyers and sellers ended in a tie. That's a doji.",
+   "focus": [
+    14
+   ],
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "DOJI",
+     "color": "gold",
+     "size": 150,
+     "y": 470,
+     "until_beat": 6
+    },
+    {
+     "type": "burst",
+     "at": 14,
+     "part": "close",
+     "color": "gold",
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "say": "What does a doji tell you? A, buyers are strong. Or B, indecision. Comment below!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHAT DOES IT *MEAN?*",
+     "a": "STRONG",
+     "b": "INDECISION",
+     "answer": "b",
+     "a_color": "green",
+     "b_color": "gold",
+     "reveal_beat": 6,
+     "until_beat": 7
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3,
+   "focus": []
+  },
+  {
+   "say": "Indecision. After a strong run, a tie can mean buyers are getting tired.",
+   "show": [
+    {
+     "type": "text",
+     "text": "BUYERS GETTING TIRED",
+     "color": "gold",
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "And here, sellers took over on the very next candles.",
+   "candles_to": 25,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.4,
+    "at": 19,
+    "price": 66
+   },
+   "sellers": {
+    "at": 17,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.2,
+    "shout": "OUR TURN"
+   }
+  },
+  {
+   "say": "But a doji alone is not a signal. Wait for the next candle to confirm the direction.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "WAIT FOR CONFIRMATION",
+     "color": "white",
+     "size": 70,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Want to see what I do when a doji shows up? Comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 10
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Would you have sold after that doji? Tell me below, and follow for lesson twenty.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 20"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}
