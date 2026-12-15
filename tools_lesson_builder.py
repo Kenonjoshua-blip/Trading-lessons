@@ -25,7 +25,7 @@ class B:
     def __init__(self): self.beats = []
     def add(self, say, **kw):
         b = {"say": say}; b.update(kw); self.beats.append(b); return len(self.beats) - 1
-    def hook(self, say, text, candles_to, sub="WATCH TILL THE END"):
+    def hook(self, say, text, candles_to, sub="ANSWER BEFORE IT ENDS"):
         return self.add(say, caption="", candles_to=candles_to,
                         show=[{"type": "hook", "text": text, "sub": sub, "until_beat": 1}])
     def quiz(self, say, a, b, answer, question="WHAT HAPPENS *NEXT?*", a_color="green", b_color="red", **kw):

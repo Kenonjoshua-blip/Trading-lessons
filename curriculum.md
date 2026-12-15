@@ -1,6 +1,6 @@
 # Trading Made Simple: daily course
 
-One 20 to 25 second video a day, in order. Mark a lesson [x] once it is posted.
+One 50 to 60 second video a day (see DAILY.md), in order. Mark a lesson [x] once it is posted.
 
 ## Part 1: Reading the chart
 - [x] 1. What a candlestick is: open, high, low, close

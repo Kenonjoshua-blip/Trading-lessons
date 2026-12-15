@@ -1,6 +1,6 @@
 # Trading Made Simple
 
-Daily 20 to 25 second trading lessons: moving candles, buyer and seller stickmen, AI voiceover and word-by-word captions. Vertical 1080x1920 for TikTok, YouTube Shorts and Instagram Reels.
+Daily 50 to 60 second trading lessons (see the Viral format in DAILY.md): moving candles, buyer and seller stickmen, AI voiceover and word-by-word captions. Vertical 1080x1920 for TikTok, YouTube Shorts and Instagram Reels.
 
 - `curriculum.md`: the 45-lesson course, ticked as lessons are posted
 - `lessons/lesson_NN.json`: one spec per lesson (candles, what the voice says, labels, stickmen)
