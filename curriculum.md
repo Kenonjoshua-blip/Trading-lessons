@@ -29,7 +29,7 @@ One 50 to 60 second video a day (see DAILY.md), in order. Mark a lesson [x] once
 - [x] 20. Waiting for confirmation
 
 ## Part 4: Risk management
-- [ ] 21. Stop loss
+- [x] 21. Stop loss
 - [ ] 22. Take profit
 - [ ] 23. Risk to reward ratio
 - [ ] 24. Risk only 1% per trade

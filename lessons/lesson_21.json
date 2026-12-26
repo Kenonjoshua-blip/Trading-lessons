@@ -1,0 +1,345 @@
+{
+ "lesson": 21,
+ "kicker": "Trading course · Lesson 21",
+ "title": "How to set a\nstop loss",
+ "closes": [
+  61.0,
+  62.92,
+  64.98,
+  66.5,
+  65.23,
+  64.6,
+  66.63,
+  67.95,
+  69.57,
+  71.0,
+  69.69,
+  67.34,
+  65.8,
+  66.8,
+  67.6,
+  66.9,
+  68.15,
+  69.1,
+  70.0,
+  70.65,
+  71.88,
+  72.68,
+  73.5,
+  74.52,
+  75.36,
+  76.0
+ ],
+ "first_open": 60.5,
+ "seed": 21,
+ "candle_overrides": {
+  "12": {
+   "o": 66.9,
+   "h": 67.2,
+   "l": 65.0,
+   "c": 65.8
+  },
+  "13": {
+   "o": 65.9,
+   "h": 67.0,
+   "l": 65.6,
+   "c": 66.8
+  },
+  "15": {
+   "o": 67.6,
+   "h": 67.9,
+   "l": 65.6,
+   "c": 66.9
+  }
+ },
+ "beats": [
+  {
+   "say": "Where does your stop loss go? Most beginners get this wrong.",
+   "caption": "",
+   "candles_to": 6,
+   "show": [
+    {
+     "type": "hook",
+     "text": "Where does your\n*stop loss* go?\nMost get it *wrong*",
+     "sub": "ANSWER BEFORE IT ENDS",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "A stop loss is an exit you set before you enter.",
+   "candles_to": 11,
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "PLAN YOUR EXIT",
+     "color": "gold",
+     "size": 100,
+     "y": 470,
+     "until_beat": 2
+    }
+   ]
+  },
+  {
+   "say": "Price pulls back to a swing low and bounces.",
+   "candles_to": 13,
+   "camera": {
+    "zoom": 1.5,
+    "at": 12,
+    "price": 67
+   },
+   "buyers": {
+    "at": 12,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BOUNCE!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 65.0,
+     "from": 4,
+     "to": 25,
+     "color": "green",
+     "label": "SWING LOW",
+     "label_x": 560,
+     "label_dy": 55,
+     "until_beat": 4
+    },
+    {
+     "type": "burst",
+     "at": 12,
+     "part": "low",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.8
+    }
+   ]
+  },
+  {
+   "say": "You buy here. Now, where does the stop go?",
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.6,
+    "at": 13,
+    "price": 67
+   },
+   "buyers": {
+    "at": 12,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "arrow",
+     "at": 13,
+     "price": 68.2,
+     "label": "ENTRY",
+     "color": "green",
+     "layer": "front",
+     "until_beat": 5
+    }
+   ]
+  },
+  {
+   "say": "A, just under your entry. Or B, below the swing low. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHERE IS YOUR *STOP?*",
+     "a": "UNDER ENTRY",
+     "b": "BELOW SWING LOW",
+     "answer": "b",
+     "a_color": "blue",
+     "b_color": "gold",
+     "reveal_beat": 5,
+     "until_beat": 6
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "B. Watch this dip. A tight stop gets knocked out.",
+   "candles_to": 15,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.25,
+    "at": 14,
+    "price": 67.5
+   },
+   "sellers": {
+    "at": 15,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 0.9,
+    "shout": "SHAKEOUT!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 66.2,
+     "from": 13,
+     "to": 25,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP A",
+     "label_x": 880,
+     "label_dy": -45,
+     "until_beat": 9
+    },
+    {
+     "type": "level",
+     "price": 64.2,
+     "from": 13,
+     "to": 25,
+     "dashed": true,
+     "color": "green",
+     "label": "STOP B",
+     "label_x": 880,
+     "label_dy": -40,
+     "until_beat": 9
+    },
+    {
+     "type": "burst",
+     "at": 15,
+     "part": "low",
+     "color": "red",
+     "layer": "front",
+     "delay": 0.9
+    }
+   ]
+  },
+  {
+   "say": "The wick tags stop A, then price closes back up.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 15,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 15,
+     "path": [
+      67.6,
+      67.9,
+      66.8,
+      65.6,
+      66.3,
+      66.9
+     ],
+     "dur": 4.0,
+     "until_beat": 7,
+     "labels": [
+      {
+       "part": "low",
+       "text": "STOP A HIT",
+       "color": "red",
+       "after": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Stop B, below the swing low, gives the trade room to breathe.",
+   "candles_to": 25,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.0
+   },
+   "buyers": {
+    "at": 23,
+    "anchor": "low",
+    "mode": "cheer",
+    "enter_x": -100,
+    "travel": 1.5,
+    "shout": "STILL IN!"
+   },
+   "show": [
+    {
+     "type": "arrow",
+     "at": 13,
+     "price": 68.2,
+     "label": "ENTRY",
+     "color": "green",
+     "layer": "front",
+     "until_beat": 9
+    },
+    {
+     "type": "bigtext",
+     "text": "STILL IN",
+     "color": "green",
+     "size": 120,
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "If that low breaks, your idea was wrong. Exit with a small loss.",
+   "mood": "gold",
+   "buyers": {
+    "at": 23,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "SMALL, PLANNED LOSS",
+     "color": "gold",
+     "size": 84,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Never trade without one, and never move it further away.",
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "ALWAYS USE ONE",
+     "color": "red",
+     "size": 100,
+     "y": 470,
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "Save this before your next trade. And comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 11
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Did you pick A or B? Tell me below, and follow for lesson twenty two.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 22"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}
