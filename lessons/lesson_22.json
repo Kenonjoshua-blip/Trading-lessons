@@ -1,0 +1,358 @@
+{
+ "lesson": 22,
+ "kicker": "Trading course · Lesson 22",
+ "title": "How to set a\ntake profit",
+ "closes": [
+  58.0,
+  59.64,
+  61.43,
+  63.69,
+  66.0,
+  65.42,
+  64.5,
+  66.26,
+  69.23,
+  71.0,
+  69.07,
+  67.5,
+  65.95,
+  64.5,
+  66.0,
+  67.14,
+  67.7,
+  69.0,
+  70.0,
+  70.6,
+  70.4,
+  68.7,
+  67.97,
+  66.96,
+  66.12,
+  65.5
+ ],
+ "first_open": 57.5,
+ "seed": 22,
+ "candle_overrides": {
+  "9": {
+   "h": 72.0
+  },
+  "13": {
+   "l": 63.6
+  },
+  "14": {
+   "o": 64.6,
+   "h": 66.3,
+   "l": 64.3,
+   "c": 66.0
+  },
+  "20": {
+   "o": 70.6,
+   "h": 72.0,
+   "l": 70.1,
+   "c": 70.4
+  },
+  "21": {
+   "o": 70.3,
+   "h": 70.5,
+   "l": 68.4,
+   "c": 68.7
+  }
+ },
+ "beats": [
+  {
+   "say": "When do you take profit? Most beginners hold too long.",
+   "caption": "",
+   "candles_to": 10,
+   "show": [
+    {
+     "type": "hook",
+     "text": "When do you\n*take profit?*\nMost *hold too long*",
+     "sub": "ANSWER BEFORE IT ENDS",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "A take profit order closes your trade automatically at your target.",
+   "candles_to": 10,
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "AUTO EXIT AT TARGET",
+     "color": "gold",
+     "size": 84,
+     "y": 470,
+     "until_beat": 2
+    }
+   ]
+  },
+  {
+   "say": "First, mark the last high. Sellers stepped in there before.",
+   "camera": {
+    "zoom": 1.5,
+    "at": 9,
+    "price": 69
+   },
+   "sellers": {
+    "at": 9,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.0,
+    "shout": "SELL!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 72.0,
+     "from": 5,
+     "to": 25,
+     "color": "red",
+     "label": "OLD HIGH",
+     "label_x": 205,
+     "label_dy": -55
+    },
+    {
+     "type": "burst",
+     "at": 9,
+     "part": "high",
+     "color": "red",
+     "layer": "front",
+     "delay": 0.9
+    }
+   ]
+  },
+  {
+   "say": "Price pulls back, and you buy the bounce.",
+   "candles_to": 14,
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.5,
+    "at": 13,
+    "price": 66
+   },
+   "sellers": {
+    "at": 9,
+    "hide": true
+   },
+   "buyers": {
+    "at": 13,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY!"
+   },
+   "show": [
+    {
+     "type": "arrow",
+     "at": 14,
+     "price": 67.4,
+     "label": "ENTRY",
+     "color": "green",
+     "layer": "front",
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Your stop goes below the swing low. Now price climbs.",
+   "candles_to": 17,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.0
+   },
+   "buyers": {
+    "at": 13,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 62.8,
+     "from": 11,
+     "to": 25,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP LOSS",
+     "label_x": 860,
+     "label_dy": 50,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Where do you take profit? A, just below the old high. Or B, hold and hope. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "TAKE PROFIT *WHERE?*",
+     "a": "BELOW THE HIGH",
+     "b": "HOLD AND HOPE",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 6,
+     "until_beat": 7
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "A. Price tags the old high, and sellers slam it down.",
+   "candles_to": 21,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 20,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 0.9,
+    "shout": "SELL!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 71.6,
+     "from": 14,
+     "to": 25,
+     "dashed": true,
+     "color": "green",
+     "label": "TAKE PROFIT",
+     "label_x": 210,
+     "label_dy": 55,
+     "until_beat": 10
+    },
+    {
+     "type": "burst",
+     "at": 20,
+     "part": "high",
+     "color": "gold",
+     "layer": "front",
+     "delay": 0.8
+    },
+    {
+     "type": "bigtext",
+     "text": "TARGET HIT",
+     "color": "green",
+     "size": 120,
+     "y": 470,
+     "until_beat": 7
+    }
+   ]
+  },
+  {
+   "say": "Zoom in. Buyers pushed up, but a long wick shows rejection.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 20,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 20,
+     "path": [
+      70.6,
+      70.1,
+      71.0,
+      72.0,
+      71.2,
+      70.4
+     ],
+     "dur": 4.0,
+     "until_beat": 8,
+     "labels": [
+      {
+       "part": "high",
+       "text": "REJECTED",
+       "color": "red",
+       "after": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Hold and hope traders watched profits melt away.",
+   "candles_to": 25,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 23,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.3,
+    "shout": "BYE PROFIT"
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "PROFIT GONE",
+     "color": "red",
+     "size": 110,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Set your target just before the level, where price may turn.",
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 23,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "TARGET BEFORE THE LEVEL",
+     "color": "gold",
+     "size": 70,
+     "y": 470,
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "Save this before your next trade. And comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 11
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Did you pick A or B? Tell me below, and follow for lesson twenty three.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 23"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}
