@@ -1,0 +1,378 @@
+{
+ "lesson": 23,
+ "kicker": "Trading course · Lesson 23",
+ "title": "Risk to reward\nratio explained",
+ "closes": [
+  58.0,
+  60.37,
+  61.58,
+  64.94,
+  66.66,
+  68.6,
+  66.86,
+  66.13,
+  64.58,
+  63.4,
+  64.5,
+  65.37,
+  66.0,
+  66.93,
+  67.92,
+  68.6,
+  69.4,
+  68.91,
+  68.31,
+  67.9
+ ],
+ "first_open": 57.5,
+ "seed": 23,
+ "candle_overrides": {
+  "5": {
+   "h": 70.2
+  },
+  "9": {
+   "l": 62.6
+  },
+  "10": {
+   "o": 63.3,
+   "h": 64.8,
+   "l": 62.9,
+   "c": 64.5
+  },
+  "16": {
+   "o": 68.0,
+   "h": 69.8,
+   "l": 67.8,
+   "c": 69.4
+  }
+ },
+ "beats": [
+  {
+   "say": "Would you risk ten to make five? Most beginners do.",
+   "caption": "",
+   "candles_to": 9,
+   "show": [
+    {
+     "type": "hook",
+     "text": "Risk *10*\nto make *5?*\n*Risk to reward*",
+     "sub": "ANSWER BEFORE IT ENDS",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Risk to reward compares your possible loss to your possible gain.",
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "RISK vs REWARD",
+     "color": "gold",
+     "size": 100,
+     "y": 470,
+     "until_beat": 2
+    }
+   ]
+  },
+  {
+   "say": "Here's an uptrend. Price pulls back to support, and you buy.",
+   "candles_to": 10,
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.5,
+    "at": 9,
+    "price": 65
+   },
+   "buyers": {
+    "at": 9,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY!"
+   },
+   "show": [
+    {
+     "type": "arrow",
+     "at": 10,
+     "price": 65.6,
+     "label": "ENTRY",
+     "color": "green",
+     "layer": "front",
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "Your stop goes below the swing low. That distance is your risk.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "buyers": {
+    "at": 9,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 62.0,
+     "from": 6,
+     "to": 19,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP LOSS",
+     "label_x": 590,
+     "label_dy": 50,
+     "until_beat": 6
+    },
+    {
+     "type": "zone",
+     "top": 64.5,
+     "bottom": 62.0,
+     "from": 11,
+     "to": 18,
+     "color": "red",
+     "label": "RISK = 1",
+     "label_x": 870,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Your target sits just below the old high. That's your reward.",
+   "mood": "bull",
+   "show": [
+    {
+     "type": "level",
+     "price": 69.5,
+     "from": 3,
+     "to": 19,
+     "dashed": true,
+     "color": "green",
+     "label": "TAKE PROFIT",
+     "label_x": 230,
+     "label_dy": -55,
+     "until_beat": 9
+    },
+    {
+     "type": "zone",
+     "top": 69.5,
+     "bottom": 64.5,
+     "from": 11,
+     "to": 18,
+     "color": "green",
+     "label": "REWARD = 2",
+     "label_pos": "above",
+     "label_x": 870,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "The reward is twice the risk. That's a one to two ratio.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "1 : 2",
+     "color": "gold",
+     "size": 150,
+     "y": 470,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Which trade? A, risk one to make two. Or B, risk two to make one. Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHICH *TRADE?*",
+     "a": "RISK 1, MAKE 2",
+     "b": "RISK 2, MAKE 1",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 7,
+     "until_beat": 8
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "A. Price climbs and hits the target.",
+   "candles_to": 16,
+   "mood": "bull",
+   "buyers": {
+    "at": 15,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 0.8,
+    "shout": "PAID!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 16,
+     "part": "high",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.8
+    },
+    {
+     "type": "bigtext",
+     "text": "TARGET HIT",
+     "color": "green",
+     "size": 120,
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "Zoom in. One strong candle tags the target and pays double the risk.",
+   "buyers": {
+    "at": 15,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 16,
+     "path": [
+      68.0,
+      67.8,
+      68.7,
+      68.4,
+      69.3,
+      69.8,
+      69.4
+     ],
+     "dur": 4.2,
+     "until_beat": 9,
+     "labels": [
+      {
+       "part": "high",
+       "text": "+2R",
+       "color": "green",
+       "after": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Why it matters? Take ten trades at one to two.",
+   "candles_to": 19,
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "10 TRADES AT 1 : 2",
+     "color": "gold",
+     "size": 90,
+     "y": 470,
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "Win four, lose six. Losses cost six, wins pay eight. Before costs, you are ahead.",
+   "mood": "bull",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "4 WINS = +8R",
+     "color": "green",
+     "size": 96,
+     "y": 430,
+     "until_beat": 11
+    },
+    {
+     "type": "bigtext",
+     "text": "6 LOSSES = -6R",
+     "color": "red",
+     "size": 96,
+     "y": 560,
+     "until_beat": 11,
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Common mistake: widening your stop to hold a loser. That wrecks your ratio.",
+   "mood": "bear",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "DON'T MOVE YOUR STOP",
+     "color": "red",
+     "size": 76,
+     "y": 470,
+     "until_beat": 12
+    },
+    {
+     "type": "level",
+     "price": 62.0,
+     "from": 6,
+     "to": 19,
+     "dashed": true,
+     "color": "red",
+     "label": "YOUR STOP",
+     "label_x": 860,
+     "label_dy": -50,
+     "until_beat": 12
+    },
+    {
+     "type": "level",
+     "price": 59.0,
+     "from": 6,
+     "to": 19,
+     "dashed": true,
+     "color": "red",
+     "label": "WIDER STOP = BIGGER LOSS",
+     "label_x": 640,
+     "label_dy": 55,
+     "until_beat": 12,
+     "delay": 1.5
+    },
+    {
+     "type": "burst",
+     "price": 59.0,
+     "at": 12,
+     "color": "red",
+     "layer": "front",
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Save this before your next trade. And comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 13
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Would you take a one to one trade? Yes or no? Follow for lesson twenty four.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 24"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}
