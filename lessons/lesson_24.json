@@ -1,0 +1,389 @@
+{
+ "lesson": 24,
+ "kicker": "Trading course · Lesson 24",
+ "title": "Risk only 1%\nper trade",
+ "closes": [
+  67.0,
+  65.8,
+  64.5,
+  63.2,
+  62.8,
+  64.3,
+  65.9,
+  67.1,
+  65.6,
+  64.0,
+  63.8,
+  64.9,
+  65.6,
+  64.4,
+  63.0,
+  62.0,
+  60.4,
+  60.9,
+  60.2,
+  59.8
+ ],
+ "first_open": 67.8,
+ "seed": 24,
+ "candle_overrides": {
+  "4": {
+   "l": 61.9
+  },
+  "9": {
+   "l": 62.3
+  },
+  "10": {
+   "o": 62.8,
+   "h": 64.0,
+   "l": 62.1,
+   "c": 63.8
+  },
+  "16": {
+   "o": 61.9,
+   "h": 62.2,
+   "l": 60.1,
+   "c": 60.4
+  }
+ },
+ "beats": [
+  {
+   "say": "How much should you risk per trade? Most beginners risk too much.",
+   "caption": "",
+   "candles_to": 9,
+   "show": [
+    {
+     "type": "hook",
+     "text": "How much do you\n*risk per trade?*\nThe *1% rule*",
+     "sub": "ANSWER BEFORE IT ENDS",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "The one percent rule: risk at most one percent of your account.",
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "THE 1% RULE",
+     "color": "gold",
+     "size": 110,
+     "y": 470,
+     "until_beat": 2
+    }
+   ]
+  },
+  {
+   "say": "Say your account is one thousand dollars. One percent is ten dollars.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "$1,000 ACCOUNT",
+     "color": "white",
+     "size": 96,
+     "y": 430,
+     "until_beat": 3
+    },
+    {
+     "type": "bigtext",
+     "text": "1% = $10",
+     "color": "gold",
+     "size": 110,
+     "y": 560,
+     "until_beat": 3,
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Here's a setup. Price bounces off support, and you buy.",
+   "candles_to": 10,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.5,
+    "at": 9,
+    "price": 63
+   },
+   "buyers": {
+    "at": 10,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 62.0,
+     "from": 0,
+     "to": 19,
+     "color": "blue",
+     "label": "SUPPORT",
+     "label_x": 700,
+     "label_dy": -45,
+     "until_beat": 5
+    },
+    {
+     "type": "arrow",
+     "at": 10,
+     "price": 64.4,
+     "label": "ENTRY",
+     "color": "green",
+     "layer": "front",
+     "until_beat": 5
+    }
+   ]
+  },
+  {
+   "say": "Your stop goes below support. If it's hit, you lose ten dollars.",
+   "candles_to": 13,
+   "camera": {
+    "zoom": 1.0
+   },
+   "buyers": {
+    "at": 10,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 60.8,
+     "from": 6,
+     "to": 19,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP LOSS",
+     "label_x": 360,
+     "label_dy": 50,
+     "until_beat": 5
+    },
+    {
+     "type": "zone",
+     "top": 63.8,
+     "bottom": 60.8,
+     "from": 14,
+     "to": 18,
+     "color": "red",
+     "label": "RISK = $10",
+     "label_pos": "above",
+     "label_x": 920,
+     "until_beat": 5
+    }
+   ]
+  },
+  {
+   "say": "What do you lose? A, ten dollars. Or B, your whole account? Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "WHAT DO YOU *LOSE?*",
+     "a": "$10",
+     "b": "MY ACCOUNT",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 6,
+     "until_beat": 7
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "A. The stop is hit. You lose ten dollars and move on.",
+   "candles_to": 16,
+   "mood": "bear",
+   "sellers": {
+    "at": 15,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 0.9,
+    "shout": "STOPPED!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 62.0,
+     "from": 0,
+     "to": 19,
+     "color": "blue",
+     "until_beat": 8
+    },
+    {
+     "type": "burst",
+     "at": 16,
+     "part": "low",
+     "color": "red",
+     "layer": "front",
+     "delay": 0.8
+    },
+    {
+     "type": "bigtext",
+     "text": "LOSS = $10",
+     "color": "red",
+     "size": 120,
+     "y": 470,
+     "until_beat": 7
+    }
+   ]
+  },
+  {
+   "say": "Zoom in. One candle tags your stop. A small, planned loss.",
+   "sellers": {
+    "at": 15,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 16,
+     "path": [
+      61.9,
+      62.2,
+      61.5,
+      61.8,
+      61.0,
+      60.1,
+      60.4
+     ],
+     "dur": 4.2,
+     "until_beat": 8,
+     "labels": [
+      {
+       "part": "low",
+       "text": "-1%",
+       "color": "red",
+       "after": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Why only one percent? Losing streaks happen to every trader.",
+   "candles_to": 19,
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "level",
+     "price": 60.8,
+     "from": 6,
+     "to": 19,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP LOSS",
+     "label_x": 360,
+     "label_dy": 50,
+     "until_beat": 10
+    },
+    {
+     "type": "bigtext",
+     "text": "LOSING STREAKS HAPPEN",
+     "color": "gold",
+     "size": 78,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "Ten losses in a row at one percent? You keep about ninety percent.",
+   "mood": "bull",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "10 LOSSES AT 1%",
+     "color": "white",
+     "size": 92,
+     "y": 430,
+     "until_beat": 10
+    },
+    {
+     "type": "bigtext",
+     "text": "ABOUT 90% LEFT",
+     "color": "green",
+     "size": 100,
+     "y": 560,
+     "until_beat": 10,
+     "delay": 1.8
+    }
+   ]
+  },
+  {
+   "say": "Risk ten percent, and the same ten losses leave about a third.",
+   "mood": "bear",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "10 LOSSES AT 10%",
+     "color": "white",
+     "size": 92,
+     "y": 430,
+     "until_beat": 11
+    },
+    {
+     "type": "bigtext",
+     "text": "ABOUT 35% LEFT",
+     "color": "red",
+     "size": 100,
+     "y": 560,
+     "until_beat": 11,
+     "delay": 1.8
+    },
+    {
+     "type": "burst",
+     "at": 19,
+     "part": "low",
+     "color": "red",
+     "layer": "front",
+     "delay": 2.0
+    }
+   ]
+  },
+  {
+   "say": "Common mistake: risking more to win back a loss. That's how accounts blow up.",
+   "mood": "bear",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "DON'T DOUBLE UP",
+     "color": "red",
+     "size": 96,
+     "y": 470,
+     "until_beat": 12
+    }
+   ]
+  },
+  {
+   "say": "Save this before your next trade. And comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 13
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "How much do you risk per trade? Comment a number. Follow for lesson twenty five.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 25"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}
