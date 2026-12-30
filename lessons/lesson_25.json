@@ -1,0 +1,378 @@
+{
+ "lesson": 25,
+ "kicker": "Trading course · Lesson 25",
+ "title": "Position sizing:\nhow many shares?",
+ "closes": [
+  68.0,
+  66.9,
+  65.6,
+  64.4,
+  63.4,
+  64.6,
+  65.8,
+  66.4,
+  65.0,
+  63.6,
+  64.0,
+  64.9,
+  65.6,
+  65.1,
+  66.3,
+  67.2,
+  66.8,
+  68.0,
+  68.9,
+  69.6
+ ],
+ "first_open": 68.8,
+ "seed": 25,
+ "candle_overrides": {
+  "4": {
+   "l": 62.8
+  },
+  "9": {
+   "l": 62.9
+  },
+  "10": {
+   "o": 63.3,
+   "h": 64.2,
+   "l": 62.7,
+   "c": 64.0
+  }
+ },
+ "beats": [
+  {
+   "say": "How many shares should you buy? Most beginners just guess.",
+   "caption": "",
+   "candles_to": 9,
+   "show": [
+    {
+     "type": "hook",
+     "text": "How *many shares*\nshould you buy?\n*Position sizing*",
+     "sub": "ANSWER BEFORE IT ENDS",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Position sizing means your risk sets your size, not your feelings.",
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "POSITION SIZING",
+     "color": "gold",
+     "size": 100,
+     "y": 470,
+     "until_beat": 2
+    }
+   ]
+  },
+  {
+   "say": "Start with your risk. One percent of a thousand dollars is ten dollars.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "$1,000 ACCOUNT",
+     "color": "white",
+     "size": 96,
+     "y": 475,
+     "until_beat": 3
+    },
+    {
+     "type": "bigtext",
+     "text": "1% RISK = $10",
+     "color": "gold",
+     "size": 104,
+     "y": 605,
+     "until_beat": 3,
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Here's a setup. Price bounces off support, and you buy at sixty four.",
+   "candles_to": 10,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.5,
+    "at": 9,
+    "price": 63.5
+   },
+   "buyers": {
+    "at": 10,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY!"
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 62.8,
+     "from": 0,
+     "to": 19,
+     "color": "blue",
+     "label": "SUPPORT",
+     "label_x": 760,
+     "label_dy": 45,
+     "until_beat": 4
+    },
+    {
+     "type": "arrow",
+     "at": 10,
+     "price": 64.6,
+     "label": "ENTRY $64",
+     "color": "green",
+     "layer": "front",
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Your stop goes below support at sixty two. That's two dollars of risk per share.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "buyers": {
+    "at": 10,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "level",
+     "price": 62.8,
+     "from": 0,
+     "to": 19,
+     "color": "blue",
+     "label": "SUPPORT",
+     "label_x": 170,
+     "label_dy": -40,
+     "until_beat": 6
+    },
+    {
+     "type": "level",
+     "price": 62.0,
+     "from": 3,
+     "to": 19,
+     "dashed": true,
+     "color": "red",
+     "label": "STOP $62",
+     "label_x": 360,
+     "label_dy": 50,
+     "until_beat": 6
+    },
+    {
+     "type": "zone",
+     "top": 64.0,
+     "bottom": 62.0,
+     "from": 12,
+     "to": 17,
+     "color": "red",
+     "label": "$2 PER SHARE",
+     "label_pos": "above",
+     "label_x": 860,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "Here's the formula: your risk divided by your stop distance.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "SIZE = RISK / STOP",
+     "color": "gold",
+     "size": 90,
+     "y": 470,
+     "until_beat": 6
+    }
+   ]
+  },
+  {
+   "say": "How many shares? A, five shares. Or B, ten shares? Comment your answer!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "HOW MANY *SHARES?*",
+     "a": "5 SHARES",
+     "b": "10 SHARES",
+     "answer": "a",
+     "a_color": "green",
+     "b_color": "red",
+     "reveal_beat": 7,
+     "until_beat": 8
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "A. Ten dollars divided by two dollars is five shares.",
+   "candles_to": 13,
+   "mood": "bull",
+   "camera": {
+    "zoom": 1.35,
+    "at": 12,
+    "price": 63.2
+   },
+   "buyers": {
+    "at": 13,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 0.8,
+    "shout": "5 SHARES!"
+   },
+   "show": [
+    {
+     "type": "burst",
+     "at": 10,
+     "part": "close",
+     "color": "green",
+     "layer": "front",
+     "delay": 0.6
+    },
+    {
+     "type": "bigtext",
+     "text": "$10 / $2 = 5",
+     "color": "green",
+     "size": 120,
+     "y": 470,
+     "until_beat": 8
+    }
+   ]
+  },
+  {
+   "say": "Zoom in. Entry at the close, stop under the low. Five shares, ten dollars at risk.",
+   "camera": {
+    "zoom": 1.0
+   },
+   "buyers": {
+    "at": 13,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 10,
+     "path": [
+      63.3,
+      63.0,
+      62.7,
+      63.2,
+      63.6,
+      64.2,
+      64.0
+     ],
+     "dur": 4.4,
+     "until_beat": 9,
+     "labels": [
+      {
+       "part": "low",
+       "text": "STOP BELOW",
+       "color": "red",
+       "after": 0.5
+      },
+      {
+       "part": "close",
+       "text": "ENTRY",
+       "color": "green",
+       "after": 0.75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Now a wider stop, five dollars away. Same ten dollar risk.",
+   "candles_to": 16,
+   "mood": "neutral",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "STOP $5 AWAY",
+     "color": "white",
+     "size": 100,
+     "y": 470,
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "Ten divided by five is two shares. Wider stop, smaller size.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "$10 / $5 = 2",
+     "color": "gold",
+     "size": 110,
+     "y": 475,
+     "until_beat": 11
+    },
+    {
+     "type": "bigtext",
+     "text": "WIDER STOP = FEWER SHARES",
+     "color": "white",
+     "size": 66,
+     "y": 605,
+     "until_beat": 11,
+     "delay": 1.8
+    }
+   ]
+  },
+  {
+   "say": "Common mistake: same size every trade. Then your risk changes every time.",
+   "candles_to": 19,
+   "mood": "bear",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "SAME SIZE = RANDOM RISK",
+     "color": "red",
+     "size": 72,
+     "y": 470,
+     "until_beat": 12
+    },
+    {
+     "type": "burst",
+     "at": 19,
+     "part": "high",
+     "color": "gold",
+     "layer": "front",
+     "delay": 1.5
+    }
+   ]
+  },
+  {
+   "say": "Save this before your next trade. And comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 13
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Wider stop, more shares or fewer? Comment one word. Follow for lesson twenty six.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 26"
+    }
+   ],
+   "hold": 1.2
+  }
+ ],
+ "gap": 0.55
+}
