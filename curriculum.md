@@ -34,7 +34,7 @@ One 50 to 60 second video a day (see DAILY.md), in order. Mark a lesson [x] once
 - [x] 23. Risk to reward ratio
 - [x] 24. Risk only 1% per trade
 - [x] 25. Position sizing
-- [ ] 26. Why most traders blow their accounts
+- [x] 26. Why most traders blow their accounts
 
 ## Part 5: Chart patterns
 - [ ] 27. Double top

@@ -1,0 +1,374 @@
+{
+ "lesson": 26,
+ "kicker": "Trading course · Lesson 26",
+ "title": "Why traders blow\ntheir accounts",
+ "closes": [
+  62.0,
+  63.09,
+  64.68,
+  65.17,
+  66.2,
+  67.97,
+  68.93,
+  70.0,
+  69.01,
+  67.73,
+  66.04,
+  65.0,
+  66.5,
+  64.2,
+  62.0,
+  56.0,
+  57.02,
+  58.5,
+  54.54,
+  52.0,
+  52.21,
+  52.43,
+  52.68,
+  53.0
+ ],
+ "first_open": 61.5,
+ "seed": 26,
+ "candle_overrides": {
+  "15": {
+   "o": 61.8,
+   "h": 62.2,
+   "l": 55.4,
+   "c": 56.0
+  }
+ },
+ "beats": [
+  {
+   "say": "Why do most traders blow their accounts? It's not bad luck.",
+   "caption": "",
+   "candles_to": 6,
+   "show": [
+    {
+     "type": "hook",
+     "text": "Why most traders\n*blow their*\n*accounts*",
+     "sub": "ANSWER BEFORE IT ENDS",
+     "until_beat": 1
+    }
+   ]
+  },
+  {
+   "say": "Here's how it happens. A trader buys, with no stop loss.",
+   "candles_to": 7,
+   "mood": "gold",
+   "camera": {
+    "zoom": 1.5,
+    "at": 7,
+    "price": 68
+   },
+   "buyers": {
+    "at": 7,
+    "anchor": "low",
+    "mode": "push",
+    "enter_x": -100,
+    "travel": 1.0,
+    "shout": "BUY!"
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "NO STOP LOSS",
+     "color": "red",
+     "size": 104,
+     "y": 470,
+     "until_beat": 2,
+     "delay": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Price drops. Instead of getting out, they hope it comes back.",
+   "candles_to": 11,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.45,
+    "at": 10,
+    "price": 66
+   },
+   "buyers": {
+    "at": 7,
+    "hide": true
+   },
+   "sellers": {
+    "at": 10,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.1,
+    "shout": "SELL!"
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "HOPE...",
+     "color": "gold",
+     "size": 120,
+     "y": 470,
+     "until_beat": 3
+    }
+   ]
+  },
+  {
+   "say": "Then they buy more to average down. Now the loss is twice as big.",
+   "candles_to": 14,
+   "camera": {
+    "zoom": 1.4,
+    "at": 13,
+    "price": 64
+   },
+   "show": [
+    {
+     "type": "arrow",
+     "at": 12,
+     "price": 63.6,
+     "label": "BUY MORE",
+     "color": "gold",
+     "layer": "front",
+     "from_above": false,
+     "until_beat": 4
+    },
+    {
+     "type": "burst",
+     "at": 14,
+     "part": "low",
+     "color": "red",
+     "layer": "front",
+     "delay": 1.8
+    },
+    {
+     "type": "bigtext",
+     "text": "AVERAGE DOWN",
+     "color": "red",
+     "size": 100,
+     "y": 470,
+     "until_beat": 4
+    }
+   ]
+  },
+  {
+   "say": "Mistake one: risking too much. One big candle wipes out weeks of wins.",
+   "candles_to": 15,
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 10,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "magnify",
+     "at": 15,
+     "path": [
+      61.8,
+      62.2,
+      60.0,
+      58.0,
+      56.5,
+      55.4,
+      56.0
+     ],
+     "dur": 4.4,
+     "until_beat": 5,
+     "labels": [
+      {
+       "part": "close",
+       "text": "WEEKS OF WINS GONE",
+       "color": "red",
+       "after": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Lose half your account. To get back to even, A, fifty percent, or B, a hundred percent? Comment below!",
+   "show": [
+    {
+     "type": "quiz",
+     "question": "BACK TO *EVEN?*",
+     "a": "+50%",
+     "b": "+100%",
+     "answer": "b",
+     "a_color": "gold",
+     "b_color": "green",
+     "reveal_beat": 6,
+     "until_beat": 7
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   },
+   "hold": 3.3
+  },
+  {
+   "say": "B. Lose half, and you must double what's left to break even.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "$1,000 TO $500",
+     "color": "red",
+     "size": 100,
+     "y": 470,
+     "until_beat": 7
+    },
+    {
+     "type": "bigtext",
+     "text": "NEED +100%",
+     "color": "gold",
+     "size": 110,
+     "y": 605,
+     "until_beat": 7,
+     "delay": 1.6
+    },
+    {
+     "type": "burst",
+     "at": 15,
+     "part": "low",
+     "color": "gold",
+     "layer": "front",
+     "delay": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Mistake two: revenge trading. They lose, get angry, and trade bigger to win it back.",
+   "candles_to": 19,
+   "mood": "bear",
+   "camera": {
+    "zoom": 1.45,
+    "at": 18,
+    "price": 55
+   },
+   "sellers": {
+    "at": 19,
+    "anchor": "high",
+    "mode": "pushdown",
+    "enter_x": 1180,
+    "travel": 1.2,
+    "shout": "GOTCHA!"
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "REVENGE TRADING",
+     "color": "red",
+     "size": 96,
+     "y": 470,
+     "until_beat": 8
+    },
+    {
+     "type": "burst",
+     "at": 19,
+     "part": "low",
+     "color": "red",
+     "layer": "front",
+     "delay": 2.2
+    }
+   ]
+  },
+  {
+   "say": "Mistake three: overtrading. Too many trades, no clear plan.",
+   "candles_to": 23,
+   "camera": {
+    "zoom": 1.0
+   },
+   "sellers": {
+    "at": 19,
+    "hide": true
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "OVERTRADING",
+     "color": "red",
+     "size": 110,
+     "y": 470,
+     "until_beat": 9
+    }
+   ]
+  },
+  {
+   "say": "The fix? A stop loss on every trade, and risk about one percent.",
+   "mood": "bull",
+   "buyers": {
+    "at": 22,
+    "anchor": "low",
+    "mode": "cheer",
+    "enter_x": -100,
+    "travel": 0.9,
+    "shout": "PROTECTED"
+   },
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "STOP LOSS + 1% RISK",
+     "color": "green",
+     "size": 84,
+     "y": 470,
+     "until_beat": 10
+    }
+   ]
+  },
+  {
+   "say": "Ten losses in a row at one percent leaves you about ninety percent.",
+   "mood": "gold",
+   "show": [
+    {
+     "type": "bigtext",
+     "text": "10 LOSSES × 1%",
+     "color": "white",
+     "size": 100,
+     "y": 470,
+     "until_beat": 11
+    },
+    {
+     "type": "bigtext",
+     "text": "≈ 90% LEFT",
+     "color": "green",
+     "size": 116,
+     "y": 605,
+     "until_beat": 11,
+     "delay": 1.8
+    }
+   ]
+  },
+  {
+   "say": "Save this before your next trade. And comment TRADE, and I'll show you how I trade.",
+   "show": [
+    {
+     "type": "cta",
+     "word": "TRADE",
+     "text": "and I'll show you *how I trade*",
+     "until_beat": 12
+    }
+   ],
+   "camera": {
+    "zoom": 1.0
+   }
+  },
+  {
+   "say": "Which mistake have you made? One, two, or three? Comment a number. Follow for lesson twenty seven.",
+   "show": [
+    {
+     "type": "follow",
+     "text": "FOLLOW FOR LESSON 27"
+    }
+   ],
+   "hold": 1.2,
+   "buyers": {
+    "at": 22,
+    "anchor": "low",
+    "mode": "cheer",
+    "travel": 1.0
+   }
+  }
+ ],
+ "gap": 0.55
+}
