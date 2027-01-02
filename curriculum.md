@@ -38,7 +38,7 @@ One 50 to 60 second video a day (see DAILY.md), in order. Mark a lesson [x] once
 
 ## Part 5: Chart patterns
 - [x] 27. Double top
-- [ ] 28. Double bottom
+- [x] 28. Double bottom
 - [ ] 29. Head and shoulders
 - [ ] 30. Flags
 - [ ] 31. Triangles
